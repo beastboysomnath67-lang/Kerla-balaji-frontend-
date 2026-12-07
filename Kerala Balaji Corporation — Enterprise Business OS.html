@@ -1,0 +1,3489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kerala Balaji Corporation — Enterprise Business OS</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --bg-canvas: #F8F6F1;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F1EEE6;
+      --border-color: #E2DDD2;
+      --text-primary: #161A1D;
+      --text-secondary: #525B63;
+      --text-muted: #7B848C;
+      --emerald: #0B4F3A;
+      --emerald-hover: #083D2C;
+      --emerald-soft: #E6F2EE;
+      --gold: #C8A96A;
+      --gold-soft: #FBF6EA;
+      --charcoal: #161A1D;
+      --danger: #B42318;
+      --danger-soft: #FEF3F2;
+      --warning: #B54708;
+      --warning-soft: #FFFAEB;
+      --success: #067647;
+      --success-soft: #ECFDF3;
+    }
+
+    html.dark {
+      --bg-canvas: #111417;
+      --bg-surface: #1A1F24;
+      --bg-subtle: #22282F;
+      --border-color: #2E363F;
+      --text-primary: #F3F4F6;
+      --text-secondary: #B8C0C8;
+      --text-muted: #848E98;
+      --emerald: #13795B;
+      --emerald-hover: #0E6249;
+      --emerald-soft: #103227;
+      --gold: #D4B577;
+      --gold-soft: #2D2618;
+      --charcoal: #0C0F12;
+      --danger: #F97066;
+      --danger-soft: #3A1817;
+      --warning: #FDB022;
+      --warning-soft: #36270F;
+      --success: #47CD89;
+      --success-soft: #112F22;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { max-width: 100%; overflow-x: hidden; }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .surface { background-color: var(--bg-surface); border: 1px solid var(--border-color); }
+    .subtle-bg { background-color: var(--bg-subtle); }
+    .border-theme { border-color: var(--border-color); }
+    .text-sec { color: var(--text-secondary); }
+    .text-mut { color: var(--text-muted); }
+
+    .btn-primary {
+      background-color: var(--emerald);
+      color: #FFFFFF;
+      border: 1px solid var(--emerald);
+      transition: background-color 0.15s ease, opacity 0.15s ease;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background-color: var(--emerald-hover); }
+
+    .btn-secondary {
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      transition: background-color 0.15s ease;
+      cursor: pointer;
+    }
+    .btn-secondary:hover { background-color: var(--bg-subtle); }
+
+    .btn-danger {
+      background-color: var(--danger);
+      color: #FFFFFF;
+      border: 1px solid var(--danger);
+      transition: filter 0.15s ease;
+      cursor: pointer;
+    }
+    .btn-danger:hover { filter: brightness(0.92); }
+
+    .btn-gold {
+      background-color: var(--gold);
+      color: #161A1D;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-gold:hover { filter: brightness(0.95); }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      width: 100%;
+      padding: 0.65rem 0.875rem;
+      border-radius: 0.5rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: #C9D2D9;
+      transition: background-color 0.15s ease, color 0.15s ease;
+      text-align: left;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .nav-item:hover { background-color: rgba(255,255,255,0.07); color: #FFFFFF; }
+    .nav-item.active {
+      background-color: var(--emerald);
+      color: #FFFFFF;
+      box-shadow: inset 3px 0 0 var(--gold);
+    }
+
+    .sidebar-collapsed .nav-label,
+    .sidebar-collapsed .brand-text,
+    .sidebar-collapsed .sidebar-footer-text { display: none; }
+    .sidebar-collapsed { width: 4.5rem !important; }
+    .sidebar-collapsed .nav-item { justify-content: center; padding: 0.65rem; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.15rem 0.55rem;
+      border-radius: 9999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .badge-success { background: var(--success-soft); color: var(--success); }
+    .badge-warning { background: var(--warning-soft); color: var(--warning); }
+    .badge-danger { background: var(--danger-soft); color: var(--danger); }
+    .badge-emerald { background: var(--emerald-soft); color: var(--emerald); }
+    .badge-gold { background: var(--gold-soft); color: #8A6A2B; }
+    html.dark .badge-gold { color: var(--gold); }
+
+    .input-field {
+      width: 100%;
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      border: 1px solid var(--border-color);
+      border-radius: 0.5rem;
+      padding: 0.55rem 0.75rem;
+      font-size: 0.875rem;
+      outline: none;
+      min-height: 38px;
+    }
+    .input-field:focus { border-color: var(--emerald); box-shadow: 0 0 0 2px rgba(11,79,58,0.15); }
+
+    table.erp-table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    table.erp-table th {
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border-color);
+      background-color: var(--bg-subtle);
+      white-space: nowrap;
+    }
+    table.erp-table td {
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border-color);
+      vertical-align: middle;
+    }
+    table.erp-table tbody tr:hover { background-color: var(--bg-subtle); }
+
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 20, 24, 0.62);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 60;
+      padding: 0.75rem;
+    }
+
+    .empty-state {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2.25rem 1.25rem;
+      color: var(--text-secondary);
+    }
+
+    @media (max-width: 640px) {
+      .btn-primary, .btn-secondary, .btn-danger { min-height: 40px; }
+    }
+
+    /* Print-Only Clean GST Tax Invoice Formatting */
+    @media print {
+      body * { visibility: hidden !important; }
+      #printInvoiceArea, #printInvoiceArea * { visibility: visible !important; }
+      #printInvoiceArea {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        background: #FFFFFF !important;
+        color: #111111 !important;
+        padding: 16px !important;
+        border: none !important;
+        box-shadow: none !important;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Mobile Sidebar Overlay -->
+  <div id="mobileOverlay" class="fixed inset-0 bg-black/50 z-40 hidden lg:hidden"></div>
+
+  <div class="flex min-h-screen w-full">
+    <!-- Collapsible Enterprise Sidebar -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-50 h-screen w-64 flex flex-col transition-all duration-200 -translate-x-full lg:translate-x-0 shrink-0" style="background-color: var(--charcoal); color: #F8F6F1;">
+      <div class="h-16 px-4 flex items-center justify-between border-b border-white/10">
+        <div class="flex items-center gap-2.5 overflow-hidden">
+          <div class="w-9 h-9 rounded-lg flex items-center justify-center shrink-0 font-bold text-sm" style="background-color: var(--emerald); border: 1px solid var(--gold); color: var(--gold);">
+            KB
+          </div>
+          <div class="brand-text leading-tight truncate">
+            <div class="text-sm font-bold tracking-wide text-white truncate">KERALA BALAJI</div>
+            <div class="text-[10px] uppercase tracking-widest" style="color: var(--gold);">Enterprise Business OS</div>
+          </div>
+        </div>
+        <button id="collapseSidebarBtn" type="button" class="hidden lg:flex p-1.5 rounded hover:bg-white/10 text-gray-300" title="Collapse sidebar">
+          <i data-lucide="panel-left-close" class="w-4 h-4"></i>
+        </button>
+        <button id="closeMobileSidebarBtn" type="button" class="lg:hidden p-1.5 rounded hover:bg-white/10 text-gray-300" title="Close menu">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <nav id="sidebarNav" class="flex-1 overflow-y-auto p-3 space-y-1">
+        <!-- Populated by JS -->
+      </nav>
+
+      <div class="p-3 border-t border-white/10">
+        <div class="flex items-center gap-2.5 px-2 py-1.5 rounded-lg bg-white/5">
+          <div id="roleAvatar" class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold shrink-0" style="background: var(--gold); color: #161A1D;">SS</div>
+          <div class="sidebar-footer-text min-w-0 flex-1">
+            <div id="activeUserName" class="text-xs font-semibold text-white truncate">Sanatan Sahoo</div>
+            <div id="activeUserRole" class="text-[11px] truncate" style="color: var(--gold);">Owner</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Navigation Bar -->
+      <header class="sticky top-0 z-30 h-16 surface border-b border-theme px-3 sm:px-4 flex items-center justify-between gap-2 sm:gap-3">
+        <div class="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
+          <button id="openMobileSidebarBtn" type="button" class="lg:hidden p-2 rounded-lg btn-secondary shrink-0" title="Open navigation">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+          <div class="relative w-full max-w-[190px] sm:max-w-xs md:max-w-sm">
+            <i data-lucide="search" class="w-4 h-4 text-mut absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input id="globalSearchInput" type="text" placeholder="Search invoices, SKUs, parties..." class="input-field pl-9 pr-3 sm:pr-12 text-xs sm:text-sm" autocomplete="off" />
+            <span class="hidden sm:inline-block absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] px-1.5 py-0.5 rounded subtle-bg text-mut border border-theme">Ctrl K</span>
+            <div id="globalSearchResults" class="hidden absolute left-0 right-0 mt-1.5 surface rounded-lg shadow-xl max-h-80 overflow-y-auto z-50"></div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <!-- Active Branch Selector -->
+          <select id="branchSelector" class="hidden md:block input-field w-auto text-xs py-1.5 pr-7 max-w-[220px]" title="Active Branch & GSTIN">
+          </select>
+
+          <!-- Quick Action Menu -->
+          <div class="relative">
+            <button id="quickActionBtn" type="button" class="btn-primary px-2.5 sm:px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium flex items-center gap-1.5">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              <span class="hidden sm:inline">Quick Action</span>
+            </button>
+            <div id="quickActionMenu" class="hidden absolute right-0 mt-2 w-60 surface rounded-lg shadow-xl py-1.5 z-50">
+              <button data-quick="new-invoice" type="button" class="w-full text-left px-3.5 py-2.5 text-xs sm:text-sm hover:bg-black/5 dark:hover:bg-white/5 flex items-center gap-2.5">
+                <i data-lucide="file-plus" class="w-4 h-4" style="color: var(--emerald);"></i> New GST Tax Invoice
+              </button>
+              <button data-quick="new-purchase" type="button" class="w-full text-left px-3.5 py-2.5 text-xs sm:text-sm hover:bg-black/5 dark:hover:bg-white/5 flex items-center gap-2.5">
+                <i data-lucide="shopping-cart" class="w-4 h-4" style="color: var(--emerald);"></i> Record Purchase Bill
+              </button>
+              <button data-quick="new-payment" type="button" class="w-full text-left px-3.5 py-2.5 text-xs sm:text-sm hover:bg-black/5 dark:hover:bg-white/5 flex items-center gap-2.5">
+                <i data-lucide="indian-rupee" class="w-4 h-4" style="color: var(--emerald);"></i> Record Customer Receipt
+              </button>
+              <button data-quick="new-batch" type="button" class="w-full text-left px-3.5 py-2.5 text-xs sm:text-sm hover:bg-black/5 dark:hover:bg-white/5 flex items-center gap-2.5">
+                <i data-lucide="factory" class="w-4 h-4" style="color: var(--emerald);"></i> Start Production Batch
+              </button>
+              <button data-quick="new-expense" type="button" class="w-full text-left px-3.5 py-2.5 text-xs sm:text-sm hover:bg-black/5 dark:hover:bg-white/5 flex items-center gap-2.5">
+                <i data-lucide="receipt" class="w-4 h-4" style="color: var(--emerald);"></i> Log Operating Expense
+              </button>
+            </div>
+          </div>
+
+          <!-- Notifications Centre -->
+          <div class="relative">
+            <button id="notifBtn" type="button" class="relative p-2 rounded-lg btn-secondary" title="Notifications">
+              <i data-lucide="bell" class="w-4 h-4"></i>
+              <span id="notifBadge" class="hidden absolute -top-1 -right-1 w-4 h-4 rounded-full text-[10px] font-bold flex items-center justify-center text-white" style="background: var(--danger);">0</span>
+            </button>
+            <div id="notifPanel" class="hidden absolute right-0 mt-2 w-80 max-w-[92vw] surface rounded-lg shadow-xl z-50 overflow-hidden">
+              <div class="px-3.5 py-2.5 border-b border-theme flex items-center justify-between">
+                <span class="text-xs font-semibold uppercase tracking-wider text-sec">Notifications Centre</span>
+                <span id="notifCountLabel" class="badge badge-emerald">0 Alerts</span>
+              </div>
+              <div id="notifList" class="max-h-72 overflow-y-auto divide-y divide-[var(--border-color)]"></div>
+            </div>
+          </div>
+
+          <!-- Light / Dark Mode Toggle -->
+          <button id="themeToggleBtn" type="button" class="p-2 rounded-lg btn-secondary" title="Toggle Light / Dark Mode">
+            <i id="themeIcon" data-lucide="moon" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- Active View Container -->
+      <main id="mainView" class="flex-1 p-3.5 sm:p-5 md:p-6 max-w-[1600px] w-full mx-auto space-y-5">
+        <!-- Rendered dynamically by view engine -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Reusable Modal Container -->
+  <div id="modalContainer" class="hidden"></div>
+
+  <!-- Hidden Print Wrapper -->
+  <div id="printInvoiceArea" class="hidden"></div>
+
+  <!-- Toast Stack -->
+  <div id="toastStack" class="fixed bottom-4 right-4 z-[70] flex flex-col gap-2 max-w-sm"></div>
+
+  <script>
+    // =========================================================================
+    // 1. EXACT INTEGER-SCALED DECIMAL ENGINE & CORE UTILITIES
+    // =========================================================================
+    const DEC_FACTOR = 10000n;
+    const STORAGE_KEY = 'kbc_erp_clean_prod_v1';
+    const GSTIN_REGEX = /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$/;
+
+    const INDIAN_STATES = [
+      ['01', 'Jammu and Kashmir'], ['02', 'Himachal Pradesh'], ['03', 'Punjab'], ['04', 'Chandigarh'],
+      ['05', 'Uttarakhand'], ['06', 'Haryana'], ['07', 'Delhi'], ['08', 'Rajasthan'],
+      ['09', 'Uttar Pradesh'], ['10', 'Bihar'], ['11', 'Sikkim'], ['12', 'Arunachal Pradesh'],
+      ['13', 'Nagaland'], ['14', 'Manipur'], ['15', 'Mizoram'], ['16', 'Tripura'],
+      ['17', 'Meghalaya'], ['18', 'Assam'], ['19', 'West Bengal'], ['20', 'Jharkhand'],
+      ['21', 'Odisha'], ['22', 'Chhattisgarh'], ['23', 'Madhya Pradesh'], ['24', 'Gujarat'],
+      ['26', 'Dadra & Nagar Haveli and Daman & Diu'], ['27', 'Maharashtra'], ['29', 'Karnataka'],
+      ['30', 'Goa'], ['31', 'Lakshadweep'], ['32', 'Kerala'], ['33', 'Tamil Nadu'],
+      ['34', 'Puducherry'], ['35', 'Andaman and Nicobar Islands'], ['36', 'Telangana'],
+      ['37', 'Andhra Pradesh'], ['38', 'Ladakh']
+    ];
+
+    const PRODUCTION_STAGES = ['raw_materials', 'processing', 'quality_check', 'packaging', 'finished_goods', 'warehouse'];
+
+    class Decimal {
+      constructor(value) {
+        if (value instanceof Decimal) { this.scaled = value.scaled; return; }
+        if (typeof value === 'bigint') { this.scaled = value * DEC_FACTOR; return; }
+        const str = String(value ?? '0').trim();
+        if (!/^-?\d+(\.\d+)?$/.test(str)) throw new Error(`Invalid numeric value: ${value}`);
+        const neg = str.startsWith('-');
+        const clean = neg ? str.slice(1) : str;
+        const [whole, frac = ''] = clean.split('.');
+        const padded = (frac + '0000').slice(0, 4);
+        let raw = BigInt(whole) * DEC_FACTOR + BigInt(padded);
+        if (frac.length > 4 && Number(frac[4]) >= 5) raw += 1n;
+        this.scaled = neg ? -raw : raw;
+      }
+      static fromScaled(s) { const d = Object.create(Decimal.prototype); d.scaled = s; return d; }
+      add(o) { return Decimal.fromScaled(this.scaled + new Decimal(o).scaled); }
+      sub(o) { return Decimal.fromScaled(this.scaled - new Decimal(o).scaled); }
+      mul(o) {
+        const p = this.scaled * new Decimal(o).scaled;
+        const half = DEC_FACTOR / 2n;
+        return Decimal.fromScaled(p >= 0n ? (p + half) / DEC_FACTOR : (p - half) / DEC_FACTOR);
+      }
+      div(o) {
+        const b = new Decimal(o).scaled;
+        if (b === 0n) throw new Error('Division by zero');
+        const num = this.scaled * DEC_FACTOR;
+        const absB = b < 0n ? -b : b;
+        const absN = num < 0n ? -num : num;
+        const q = (absN + absB / 2n) / absB;
+        return Decimal.fromScaled(((this.scaled >= 0n) === (b >= 0n)) ? q : -q);
+      }
+      round(places = 2) {
+        const shift = 10n ** BigInt(4 - places);
+        const abs = this.scaled < 0n ? -this.scaled : this.scaled;
+        const res = ((abs + shift / 2n) / shift) * shift;
+        return Decimal.fromScaled(this.scaled < 0n ? -res : res);
+      }
+      toFixed(places = 2) {
+        const r = this.round(places).scaled;
+        const neg = r < 0n ? '-' : '';
+        const abs = r < 0n ? -r : r;
+        const whole = abs / DEC_FACTOR;
+        if (places === 0) return `${neg}${whole}`;
+        const frac = String(abs % DEC_FACTOR).padStart(4, '0').slice(0, places);
+        return `${neg}${whole}.${frac}`;
+      }
+      toNumber() { return Number(this.toFixed(4)); }
+    }
+
+    function escHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function getInitials(name) {
+      const parts = String(name || '').trim().split(/\s+/).filter(Boolean);
+      if (!parts.length) return 'SS';
+      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+
+    function todayISO() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function addDaysISO(isoDate, days) {
+      const d = new Date(isoDate + 'T00:00:00');
+      d.setDate(d.getDate() + days);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function getCurrentFYCode() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = now.getMonth() + 1;
+      const start = m >= 4 ? y : y - 1;
+      const end = start + 1;
+      return `${String(start).slice(-2)}-${String(end).slice(-2)}`;
+    }
+
+    function getCurrentPeriodMMYYYY() {
+      const now = new Date();
+      return `${String(now.getMonth() + 1).padStart(2, '0')}${now.getFullYear()}`;
+    }
+
+    function validateGstinFormat(gstin) {
+      if (!gstin) return { valid: true, empty: true };
+      const clean = gstin.trim().toUpperCase();
+      return { valid: GSTIN_REGEX.test(clean), empty: false, clean };
+    }
+
+    function calculateGstLine({ quantity, unitPrice, discountAmount = '0', gstRatePercent = '0', isInterstate = false }) {
+      const gross = new Decimal(quantity).mul(unitPrice).round(2);
+      const disc = new Decimal(discountAmount).round(2);
+      const taxable = gross.sub(disc).round(2);
+      if (taxable.scaled < 0n) throw new Error('Discount cannot exceed line amount');
+      const rate = new Decimal(gstRatePercent);
+      let cgst = new Decimal('0'), sgst = new Decimal('0'), igst = new Decimal('0');
+      if (isInterstate) {
+        igst = taxable.mul(rate).div('100').round(2);
+      } else {
+        const half = rate.div('2');
+        cgst = taxable.mul(half).div('100').round(2);
+        sgst = taxable.mul(half).div('100').round(2);
+      }
+      const lineTotal = taxable.add(cgst).add(sgst).add(igst).round(2);
+      return {
+        grossAmount: gross.toFixed(2),
+        discountAmount: disc.toFixed(2),
+        taxableValue: taxable.toFixed(2),
+        cgstAmount: cgst.toFixed(2),
+        sgstAmount: sgst.toFixed(2),
+        igstAmount: igst.toFixed(2),
+        lineTotal: lineTotal.toFixed(2)
+      };
+    }
+
+    function fmtINR(val) {
+      const d = new Decimal(val ?? '0').toFixed(2);
+      const [intPart, decPart] = d.split('.');
+      const neg = intPart.startsWith('-');
+      const digits = neg ? intPart.slice(1) : intPart;
+      const lastThree = digits.slice(-3);
+      const other = digits.slice(0, -3);
+      const formatted = other ? other.replace(/\B(?=(\d{2})+(?!\d))/g, ',') + ',' + lastThree : lastThree;
+      return `${neg ? '-' : ''}₹${formatted}.${decPart}`;
+    }
+
+    function uuid() {
+      return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
+        const r = Math.random() * 16 | 0;
+        return (c === 'x' ? r : (r & 0x3 | 0x8)).toString(16);
+      });
+    }
+
+    function csvCell(val) {
+      const s = String(val ?? '');
+      return `"${s.replace(/"/g, '""')}"`;
+    }
+
+    // =========================================================================
+    // 2. CLEAN FRESH-INSTALL ERP STATE & PERSISTENCE (ZERO DEMO DATA)
+    // =========================================================================
+    function createFreshState() {
+      return {
+        schemaVersion: 1,
+        activeView: 'dashboard',
+        activeBranchId: '',
+        sidebarCollapsed: false,
+        owner: {
+          name: 'Sanatan Sahoo',
+          role: 'Owner'
+        },
+        company: {
+          name: 'Kerala Balaji Corporation',
+          gstin: '',
+          registeredAddress: '',
+          state: '',
+          stateCode: '',
+          gstRegType: '',
+          fssai: '',
+          businessRegDetails: '',
+          bankName: '',
+          bankAccount: '',
+          bankIfsc: '',
+          upiId: ''
+        },
+        gstApiStatus: {
+          connected: false,
+          provider: 'Not Configured',
+          mode: 'Offline Preparation & JSON Export Mode'
+        },
+        invoiceSeq: {
+          tax_invoice: 0,
+          bill_of_supply: 0,
+          proforma: 0,
+          credit_note: 0,
+          debit_note: 0,
+          delivery_challan: 0
+        },
+        journalSeq: 0,
+        batchSeq: 0,
+        branches: [],
+        products: [],
+        customers: [],
+        suppliers: [],
+        invoices: [],
+        purchaseBills: [],
+        productionBatches: [],
+        expenses: [],
+        journals: [],
+        auditLogs: []
+      };
+    }
+
+    let storageAvailable = true;
+    const idempotencyKeys = new Set();
+
+    function loadState() {
+      const fresh = createFreshState();
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return fresh;
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== 'object') return fresh;
+        return {
+          ...fresh,
+          ...parsed,
+          owner: { ...fresh.owner, ...(parsed.owner || {}) },
+          company: { ...fresh.company, ...(parsed.company || {}) },
+          gstApiStatus: { ...fresh.gstApiStatus, ...(parsed.gstApiStatus || {}) },
+          invoiceSeq: { ...fresh.invoiceSeq, ...(parsed.invoiceSeq || {}) },
+          branches: Array.isArray(parsed.branches) ? parsed.branches : [],
+          products: Array.isArray(parsed.products) ? parsed.products : [],
+          customers: Array.isArray(parsed.customers) ? parsed.customers : [],
+          suppliers: Array.isArray(parsed.suppliers) ? parsed.suppliers : [],
+          invoices: Array.isArray(parsed.invoices) ? parsed.invoices : [],
+          purchaseBills: Array.isArray(parsed.purchaseBills) ? parsed.purchaseBills : [],
+          productionBatches: Array.isArray(parsed.productionBatches) ? parsed.productionBatches : [],
+          expenses: Array.isArray(parsed.expenses) ? parsed.expenses : [],
+          journals: Array.isArray(parsed.journals) ? parsed.journals : [],
+          auditLogs: Array.isArray(parsed.auditLogs) ? parsed.auditLogs : []
+        };
+      } catch (e) {
+        storageAvailable = false;
+        return fresh;
+      }
+    }
+
+    const ERP = loadState();
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(ERP));
+        storageAvailable = true;
+      } catch (e) {
+        storageAvailable = false;
+      }
+    }
+
+    function getActiveOriginContext() {
+      const branch = ERP.branches.find(b => b.id === ERP.activeBranchId);
+      if (branch) {
+        return {
+          label: branch.name,
+          gstin: branch.gstin || '',
+          stateCode: branch.stateCode || '',
+          stateName: branch.stateName || '',
+          fssai: branch.fssai || ERP.company.fssai || '',
+          address: branch.address || ERP.company.registeredAddress || '',
+          regType: branch.regType || ERP.company.gstRegType || ''
+        };
+      }
+      return {
+        label: ERP.company.name || 'Kerala Balaji Corporation',
+        gstin: ERP.company.gstin || '',
+        stateCode: ERP.company.stateCode || '',
+        stateName: ERP.company.state || '',
+        fssai: ERP.company.fssai || '',
+        address: ERP.company.registeredAddress || '',
+        regType: ERP.company.gstRegType || ''
+      };
+    }
+
+    // =========================================================================
+    // 3. LIVE METRICS, AUDIT LOG & DOUBLE-ENTRY ACCOUNTING ENGINE
+    // =========================================================================
+    function logAudit(action, entity, summary) {
+      const now = new Date();
+      const ts = now.toISOString().replace('T', ' ').slice(0, 19);
+      ERP.auditLogs.unshift({
+        id: ERP.auditLogs.length + 1,
+        ts,
+        actor: ERP.owner.name || 'Sanatan Sahoo',
+        role: ERP.owner.role || 'Owner',
+        action,
+        entity,
+        summary
+      });
+    }
+
+    function postBalancedJournal({ type, date, narration, lines, reversalOf = null }) {
+      let totDr = new Decimal('0'), totCr = new Decimal('0');
+      lines.forEach(l => {
+        totDr = totDr.add(l.debit || '0');
+        totCr = totCr.add(l.credit || '0');
+      });
+      if (lines.length < 2 || totDr.scaled !== totCr.scaled) {
+        throw new Error(`Accounting Integrity Error: Debits (${totDr.toFixed(2)}) != Credits (${totCr.toFixed(2)})`);
+      }
+      ERP.journalSeq += 1;
+      const fy = getCurrentFYCode().replace('-', '');
+      const voucherNo = `JV-${fy}-${String(ERP.journalSeq).padStart(4, '0')}`;
+      const entry = {
+        id: `jv-${Date.now()}-${ERP.journalSeq}`,
+        voucherNo,
+        date,
+        type,
+        narration,
+        reversed: false,
+        reversalOf,
+        lines
+      };
+      ERP.journals.unshift(entry);
+      return entry;
+    }
+
+    function computeMetrics() {
+      const activeInvoices = ERP.invoices.filter(i => i.status !== 'cancelled' && i.docType !== 'proforma' && i.docType !== 'delivery_challan');
+      let totalSales = new Decimal('0');
+      let netRevenue = new Decimal('0');
+      let cogsTotal = new Decimal('0');
+      let arTotal = new Decimal('0');
+      let outCgst = new Decimal('0'), outSgst = new Decimal('0'), outIgst = new Decimal('0');
+
+      activeInvoices.forEach(inv => {
+        const sign = inv.docType === 'credit_note' ? new Decimal('-1') : new Decimal('1');
+        totalSales = totalSales.add(new Decimal(inv.grandTotal).mul(sign));
+        netRevenue = netRevenue.add(new Decimal(inv.taxableTotal).add(inv.shipping || '0').mul(sign));
+        cogsTotal = cogsTotal.add(new Decimal(inv.cogsTotal || '0').mul(sign));
+        const due = new Decimal(inv.grandTotal).sub(inv.amountPaid || '0');
+        if (due.scaled > 0n && inv.docType !== 'credit_note') arTotal = arTotal.add(due);
+        outCgst = outCgst.add(new Decimal(inv.cgstTotal).mul(sign));
+        outSgst = outSgst.add(new Decimal(inv.sgstTotal).mul(sign));
+        outIgst = outIgst.add(new Decimal(inv.igstTotal).mul(sign));
+      });
+
+      let totalPurchases = new Decimal('0');
+      let inCgst = new Decimal('0'), inSgst = new Decimal('0'), inIgst = new Decimal('0'), apTotal = new Decimal('0');
+      ERP.purchaseBills.forEach(pb => {
+        totalPurchases = totalPurchases.add(pb.grandTotal || '0');
+        if (pb.itcEligible) {
+          inCgst = inCgst.add(pb.cgst || '0');
+          inSgst = inSgst.add(pb.sgst || '0');
+          inIgst = inIgst.add(pb.igst || '0');
+        }
+        const due = new Decimal(pb.grandTotal || '0').sub(pb.amountPaid || '0');
+        if (due.scaled > 0n) apTotal = apTotal.add(due);
+      });
+
+      let totalExpenses = new Decimal('0');
+      ERP.expenses.forEach(e => { totalExpenses = totalExpenses.add(e.amount || '0'); });
+
+      const grossProfit = netRevenue.sub(cogsTotal);
+      const netProfit = grossProfit.sub(totalExpenses);
+      const outputGst = outCgst.add(outSgst).add(outIgst);
+      const inputGst = inCgst.add(inSgst).add(inIgst);
+      const gstLiability = outputGst.sub(inputGst);
+
+      // Cash & Bank balances strictly derived from General Ledger
+      let cashBalance = new Decimal('0');
+      let bankBalance = new Decimal('0');
+      ERP.journals.forEach(j => {
+        j.lines.forEach(l => {
+          if (l.account.startsWith('1001')) {
+            cashBalance = cashBalance.add(l.debit || '0').sub(l.credit || '0');
+          } else if (l.account.startsWith('1002')) {
+            bankBalance = bankBalance.add(l.debit || '0').sub(l.credit || '0');
+          }
+        });
+      });
+
+      let totalUnits = 0;
+      let stockVal = new Decimal('0');
+      const lowStock = [];
+      ERP.products.forEach(p => {
+        const qty = Number(p.stock || 0);
+        totalUnits += qty;
+        stockVal = stockVal.add(new Decimal(qty).mul(p.mfgCost || '0'));
+        if (qty <= Number(p.reorder || 0)) lowStock.push(p);
+      });
+
+      const today = todayISO();
+      const prodToday = ERP.productionBatches.filter(b => b.date === today).reduce((s, b) => s + Number(b.oilOutputQty || 0), 0);
+      const pendingEinvoices = activeInvoices.filter(i => i.isB2B && i.einvoiceStatus === 'pending').length;
+      const pendingEway = activeInvoices.filter(i => new Decimal(i.grandTotal).toNumber() > 50000 && i.ewayStatus === 'pending').length;
+      const unpaidInvoices = activeInvoices.filter(i => new Decimal(i.grandTotal).sub(i.amountPaid || '0').scaled > 0n && i.docType !== 'credit_note');
+      const unpaidPurchases = ERP.purchaseBills.filter(pb => new Decimal(pb.grandTotal).sub(pb.amountPaid || '0').scaled > 0n);
+
+      const hasFinancialActivity =
+        totalSales.scaled !== 0n ||
+        totalPurchases.scaled !== 0n ||
+        totalExpenses.scaled !== 0n ||
+        netRevenue.scaled !== 0n ||
+        cogsTotal.scaled !== 0n;
+
+      return {
+        totalSales, totalPurchases, totalExpenses, netRevenue, cogsTotal, grossProfit, netProfit,
+        arTotal, apTotal, cashBalance, bankBalance,
+        outputGst, inputGst, gstLiability, outCgst, outSgst, outIgst, inCgst, inSgst, inIgst,
+        totalUnits, stockVal, lowStock, prodToday, pendingEinvoices, pendingEway,
+        unpaidInvoices, unpaidPurchases, hasFinancialActivity
+      };
+    }
+
+    // =========================================================================
+    // 4. UI UTILITIES: TOASTS, MODALS, DOWNLOADS
+    // =========================================================================
+    function showToast(message, type = 'success') {
+      const stack = document.getElementById('toastStack');
+      const el = document.createElement('div');
+      const colors = {
+        success: 'border-l-4 border-[#067647]',
+        error: 'border-l-4 border-[#B42318]',
+        warning: 'border-l-4 border-[#B54708]'
+      };
+      el.className = `surface ${colors[type] || colors.success} px-4 py-3 rounded-lg shadow-lg text-xs sm:text-sm flex items-center justify-between gap-3`;
+      el.innerHTML = `<span>${escHtml(message)}</span><button type="button" class="text-mut hover:text-current font-bold text-base leading-none">&times;</button>`;
+      el.querySelector('button').addEventListener('click', () => el.remove());
+      stack.appendChild(el);
+      setTimeout(() => { if (el.parentNode) el.remove(); }, 4500);
+    }
+
+    function openModal(title, bodyHtml, maxWidth = 'max-w-2xl') {
+      const container = document.getElementById('modalContainer');
+      container.className = 'modal-backdrop';
+      container.innerHTML = `
+        <div class="surface rounded-xl shadow-2xl w-full ${maxWidth} max-h-[92vh] flex flex-col overflow-hidden">
+          <div class="px-4 sm:px-5 py-3.5 border-b border-theme flex items-center justify-between gap-2">
+            <h3 class="text-sm sm:text-base font-semibold truncate">${escHtml(title)}</h3>
+            <button id="closeModalBtn" type="button" class="p-1.5 rounded hover:bg-black/5 dark:hover:bg-white/5 text-sec"><i data-lucide="x" class="w-5 h-5"></i></button>
+          </div>
+          <div id="modalBody" class="p-4 sm:p-5 overflow-y-auto flex-1">${bodyHtml}</div>
+        </div>
+      `;
+      lucide.createIcons();
+      document.getElementById('closeModalBtn').addEventListener('click', closeModal);
+      container.onclick = (e) => { if (e.target === container) closeModal(); };
+    }
+
+    function closeModal() {
+      const container = document.getElementById('modalContainer');
+      container.className = 'hidden';
+      container.innerHTML = '';
+    }
+
+    function downloadFile(filename, content, mime = 'text/plain') {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function stateOptionsHtml(selectedCode = '') {
+      return `<option value="">-- Select State --</option>` +
+        INDIAN_STATES.map(([code, name]) =>
+          `<option value="${code}|${escHtml(name)}" ${code === selectedCode ? 'selected' : ''}>${code} — ${escHtml(name)}</option>`
+        ).join('');
+    }
+
+    // =========================================================================
+    // 5. NAVIGATION, SEARCH & NOTIFICATIONS
+    // =========================================================================
+    const NAV_ITEMS = [
+      { id: 'dashboard', label: 'Master Control Centre', icon: 'layout-dashboard' },
+      { id: 'billing', label: 'Intelligent Billing', icon: 'file-text' },
+      { id: 'gst', label: 'GST Command Centre', icon: 'landmark' },
+      { id: 'inventory', label: 'Products & Inventory', icon: 'package' },
+      { id: 'manufacturing', label: 'Manufacturing ERP', icon: 'factory' },
+      { id: 'parties', label: 'CRM & Suppliers', icon: 'users' },
+      { id: 'accounting', label: 'Accounting & Payments', icon: 'book-open-check' },
+      { id: 'reports', label: 'BI & Reports', icon: 'bar-chart-3' },
+      { id: 'admin', label: 'Owner & Audit Log', icon: 'shield-check' }
+    ];
+
+    function renderSidebar() {
+      const nav = document.getElementById('sidebarNav');
+      nav.innerHTML = NAV_ITEMS.map(item => `
+        <button type="button" data-view="${item.id}" class="nav-item ${ERP.activeView === item.id ? 'active' : ''}">
+          <i data-lucide="${item.icon}" class="w-4 h-4 shrink-0"></i>
+          <span class="nav-label truncate">${item.label}</span>
+        </button>
+      `).join('');
+
+      nav.querySelectorAll('button[data-view]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          ERP.activeView = btn.dataset.view;
+          closeMobileSidebar();
+          renderAll();
+        });
+      });
+
+      const ownerName = ERP.owner.name || 'Sanatan Sahoo';
+      const ownerRole = ERP.owner.role || 'Owner';
+      document.getElementById('roleAvatar').textContent = getInitials(ownerName);
+      document.getElementById('activeUserName').textContent = ownerName;
+      document.getElementById('activeUserRole').textContent = ownerRole;
+    }
+
+    function renderBranches() {
+      const sel = document.getElementById('branchSelector');
+      const primaryLabel = ERP.company.gstin
+        ? `Primary • ${ERP.company.gstin}`
+        : `Primary • GSTIN Not Set`;
+      const options = [`<option value="" ${!ERP.activeBranchId ? 'selected' : ''}>${escHtml(primaryLabel)}</option>`];
+      ERP.branches.forEach(b => {
+        const tag = b.gstin ? `${b.name} • ${b.gstin}` : `${b.name} • No GSTIN`;
+        options.push(`<option value="${escHtml(b.id)}" ${b.id === ERP.activeBranchId ? 'selected' : ''}>${escHtml(tag)}</option>`);
+      });
+      sel.innerHTML = options.join('');
+    }
+
+    function renderNotifications() {
+      const m = computeMetrics();
+      const alerts = [];
+      m.lowStock.forEach(p => alerts.push({
+        title: `Low Stock: ${p.name}`,
+        detail: `${p.stock} left (Reorder level: ${p.reorder})`,
+        view: 'inventory'
+      }));
+      m.unpaidInvoices.forEach(inv => {
+        const cust = ERP.customers.find(c => c.id === inv.customerId);
+        const due = new Decimal(inv.grandTotal).sub(inv.amountPaid || '0').toFixed(2);
+        alerts.push({
+          title: `Receivable Due: ${inv.number}`,
+          detail: `${cust ? cust.name : 'Customer'} — ${fmtINR(due)}`,
+          view: 'billing'
+        });
+      });
+      m.unpaidPurchases.forEach(pb => {
+        const sup = ERP.suppliers.find(s => s.id === pb.supplierId);
+        const due = new Decimal(pb.grandTotal).sub(pb.amountPaid || '0').toFixed(2);
+        alerts.push({
+          title: `Payable Due: ${pb.billNo}`,
+          detail: `${sup ? sup.name : 'Supplier'} — ${fmtINR(due)}`,
+          view: 'parties'
+        });
+      });
+      if (m.pendingEinvoices > 0) {
+        alerts.push({
+          title: `${m.pendingEinvoices} B2B e-Invoice(s) Pending IRN`,
+          detail: 'Authorized IRP API not connected — export NIC JSON in GST Centre',
+          view: 'gst'
+        });
+      }
+      if (m.pendingEway > 0) {
+        alerts.push({
+          title: `${m.pendingEway} E-Way Bill(s) Pending`,
+          detail: 'Invoices above ₹50,000 require authorized E-Way Bill generation',
+          view: 'gst'
+        });
+      }
+
+      const badge = document.getElementById('notifBadge');
+      badge.textContent = alerts.length;
+      badge.classList.toggle('hidden', alerts.length === 0);
+      document.getElementById('notifCountLabel').textContent = `${alerts.length} Active`;
+      document.getElementById('notifCountLabel').className = alerts.length ? 'badge badge-warning' : 'badge badge-emerald';
+
+      const list = document.getElementById('notifList');
+      if (!alerts.length) {
+        list.innerHTML = `<div class="p-4 text-center text-xs text-mut">No active alerts. Alerts appear automatically when you add inventory, invoices, or payables.</div>`;
+        return;
+      }
+      list.innerHTML = alerts.map(a => `
+        <button type="button" data-goto="${a.view}" class="w-full text-left px-3.5 py-2.5 hover:bg-black/5 dark:hover:bg-white/5 block">
+          <div class="text-xs font-semibold">${escHtml(a.title)}</div>
+          <div class="text-[11px] text-sec mt-0.5">${escHtml(a.detail)}</div>
+        </button>
+      `).join('');
+      list.querySelectorAll('button[data-goto]').forEach(b => {
+        b.addEventListener('click', () => {
+          ERP.activeView = b.dataset.goto;
+          document.getElementById('notifPanel').classList.add('hidden');
+          renderAll();
+        });
+      });
+    }
+
+    function runGlobalSearch(q) {
+      const box = document.getElementById('globalSearchResults');
+      const term = q.trim().toLowerCase();
+      if (!term) { box.classList.add('hidden'); return; }
+
+      const hits = [];
+      ERP.invoices.forEach(i => {
+        if (i.number.toLowerCase().includes(term)) {
+          hits.push({ cat: 'Invoice', title: i.number, sub: `${fmtINR(i.grandTotal)} • ${i.status.replace('_', ' ')}`, view: 'billing' });
+        }
+      });
+      ERP.purchaseBills.forEach(pb => {
+        if (pb.billNo.toLowerCase().includes(term) || (pb.desc || '').toLowerCase().includes(term)) {
+          hits.push({ cat: 'Purchase', title: pb.billNo, sub: `${fmtINR(pb.grandTotal)} • ${pb.desc || ''}`, view: 'parties' });
+        }
+      });
+      ERP.products.forEach(p => {
+        if (p.name.toLowerCase().includes(term) || p.sku.toLowerCase().includes(term) || (p.hsn || '').includes(term)) {
+          hits.push({ cat: 'Product', title: `${p.name} (${p.sku})`, sub: `Stock: ${p.stock} • HSN ${p.hsn || 'N/A'}`, view: 'inventory' });
+        }
+      });
+      ERP.customers.forEach(c => {
+        if (c.name.toLowerCase().includes(term) || (c.gstin || '').toLowerCase().includes(term)) {
+          hits.push({ cat: 'Customer', title: c.name, sub: `${c.category} • ${c.gstin || 'Unregistered'}`, view: 'parties' });
+        }
+      });
+      ERP.suppliers.forEach(s => {
+        if (s.name.toLowerCase().includes(term) || (s.gstin || '').toLowerCase().includes(term)) {
+          hits.push({ cat: 'Supplier', title: s.name, sub: s.gstin || 'Unregistered', view: 'parties' });
+        }
+      });
+      ERP.productionBatches.forEach(b => {
+        if (b.batchNo.toLowerCase().includes(term)) {
+          hits.push({ cat: 'Batch', title: b.batchNo, sub: `Stage: ${b.stage.replace('_', ' ')}`, view: 'manufacturing' });
+        }
+      });
+      ERP.expenses.forEach(e => {
+        if ((e.vendor || '').toLowerCase().includes(term) || (e.category || '').toLowerCase().includes(term)) {
+          hits.push({ cat: 'Expense', title: `${e.vendor} (${e.category})`, sub: `${fmtINR(e.amount)} • ${e.date}`, view: 'accounting' });
+        }
+      });
+
+      if (!hits.length) {
+        box.innerHTML = `<div class="p-3 text-xs text-mut">No matching records for "${escHtml(term)}".</div>`;
+      } else {
+        box.innerHTML = hits.slice(0, 10).map(h => `
+          <button type="button" data-goto="${h.view}" class="w-full text-left px-3.5 py-2 hover:bg-black/5 dark:hover:bg-white/5 flex items-center justify-between gap-2 border-b border-theme last:border-0">
+            <div class="min-w-0">
+              <div class="text-xs font-semibold truncate">${escHtml(h.title)}</div>
+              <div class="text-[11px] text-sec truncate">${escHtml(h.sub)}</div>
+            </div>
+            <span class="badge badge-emerald shrink-0">${escHtml(h.cat)}</span>
+          </button>
+        `).join('');
+        box.querySelectorAll('button[data-goto]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            ERP.activeView = btn.dataset.goto;
+            box.classList.add('hidden');
+            document.getElementById('globalSearchInput').value = '';
+            renderAll();
+          });
+        });
+      }
+      box.classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // 6. VIEW RENDERERS (CLEAN ZERO-STATE & LIVE CALCULATED DATA)
+    // =========================================================================
+    let chartInstances = [];
+    function destroyCharts() {
+      chartInstances.forEach(c => c.destroy());
+      chartInstances = [];
+    }
+
+    function kpiCard(label, value, sub, tone = 'default') {
+      const accent = tone === 'emerald' ? 'border-t-2 border-t-[#0B4F3A]' :
+                     tone === 'success' ? 'border-t-2 border-t-[#067647]' :
+                     tone === 'warning' ? 'border-t-2 border-t-[#C8A96A]' :
+                     tone === 'danger'  ? 'border-t-2 border-t-[#B42318]' : '';
+      return `
+        <div class="surface ${accent} rounded-xl p-3.5">
+          <div class="text-[11px] font-medium text-mut truncate">${escHtml(label)}</div>
+          <div class="text-base sm:text-lg font-bold tabular-nums mt-1 truncate">${escHtml(value)}</div>
+          <div class="text-[11px] text-sec mt-0.5 truncate">${escHtml(sub)}</div>
+        </div>
+      `;
+    }
+
+    // ---- MASTER CONTROL CENTRE (OWNER DASHBOARD) ----
+    function renderDashboard(main) {
+      const m = computeMetrics();
+      const origin = getActiveOriginContext();
+      const gstinDisplay = origin.gstin ? origin.gstin : 'Not Configured';
+      const needsSetup = !ERP.company.gstin || ERP.products.length === 0 || ERP.customers.length === 0;
+
+      main.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="text-lg sm:text-xl font-bold tracking-tight">Master Control Centre</h1>
+              <span class="badge badge-gold">Owner: ${escHtml(ERP.owner.name)}</span>
+            </div>
+            <p class="text-xs text-sec mt-0.5">
+              ${escHtml(origin.label)} • GSTIN: <span class="font-mono font-semibold">${escHtml(gstinDisplay)}</span> • Live calculated from saved business records
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="badge badge-warning"><i data-lucide="wifi-off" class="w-3 h-3 mr-1"></i> GSP/IRP API: Offline Mode</span>
+            <button id="dashNewInvBtn" type="button" class="btn-primary px-3.5 py-2 rounded-lg text-xs font-semibold flex items-center gap-1.5">
+              <i data-lucide="plus" class="w-4 h-4"></i> Create GST Invoice
+            </button>
+          </div>
+        </div>
+
+        ${needsSetup ? `
+          <div class="surface rounded-xl p-4 border-l-4 border-l-[#0B4F3A] flex flex-wrap items-center justify-between gap-3">
+            <div class="min-w-0">
+              <div class="text-xs font-bold uppercase tracking-wider" style="color: var(--emerald);">Fresh Business Setup — ${escHtml(ERP.company.name)}</div>
+              <p class="text-xs text-sec mt-1">
+                Welcome, <strong>${escHtml(ERP.owner.name)}</strong>. Your ERP starts completely clean with zero demo records. Complete these steps to begin live operations:
+              </p>
+              <div class="flex flex-wrap gap-2 mt-2.5">
+                <button type="button" data-nav="gst" class="btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-medium">${ERP.company.gstin ? '✓' : '1.'} Configure GSTIN & Business Details</button>
+                <button type="button" data-nav="inventory" class="btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-medium">${ERP.products.length ? '✓' : '2.'} Add Products & Opening Stock</button>
+                <button type="button" data-nav="parties" class="btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-medium">${ERP.customers.length ? '✓' : '3.'} Register Customers & Suppliers</button>
+                <button type="button" data-nav="accounting" class="btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-medium">${ERP.journals.length ? '✓' : '4.'} Record Opening Cash / Bank Balance</button>
+              </div>
+            </div>
+          </div>
+        ` : ''}
+
+        <!-- Financial Overview (All Required Zero-Start Metrics) -->
+        <section>
+          <div class="text-xs font-semibold uppercase tracking-wider text-mut mb-2.5">Financial Overview</div>
+          <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
+            ${kpiCard('Total Sales', fmtINR(m.totalSales), `${ERP.invoices.length} invoice(s)`, 'emerald')}
+            ${kpiCard('Total Purchases', fmtINR(m.totalPurchases), `${ERP.purchaseBills.length} purchase bill(s)`, 'default')}
+            ${kpiCard('Total Expenses', fmtINR(m.totalExpenses), `${ERP.expenses.length} voucher(s)`, 'default')}
+            ${kpiCard('Gross Profit', fmtINR(m.grossProfit), `COGS: ${fmtINR(m.cogsTotal)}`, 'success')}
+            ${kpiCard('Net Profit', fmtINR(m.netProfit), 'Revenue − COGS − Expenses', m.netProfit.scaled >= 0n ? 'success' : 'danger')}
+            ${kpiCard('Accounts Receivable', fmtINR(m.arTotal), `${m.unpaidInvoices.length} unpaid invoice(s)`, 'warning')}
+            ${kpiCard('Accounts Payable', fmtINR(m.apTotal), `${m.unpaidPurchases.length} unpaid bill(s)`, 'warning')}
+            ${kpiCard('Cash Balance', fmtINR(m.cashBalance), 'GL 1001 Cash in Hand', 'emerald')}
+            ${kpiCard('Bank Balance', fmtINR(m.bankBalance), 'GL 1002 Primary Bank', 'emerald')}
+            ${kpiCard('Net Revenue (Taxable)', fmtINR(m.netRevenue), 'Excl. GST collected', 'default')}
+          </div>
+        </section>
+
+        <!-- GST & Operations Overview -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <section class="surface rounded-xl p-4">
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="text-sm font-semibold">GST Compliance Snapshot</h2>
+              <button type="button" data-nav="gst" class="text-xs font-medium underline" style="color: var(--emerald);">Open GST Centre</button>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+              <div class="subtle-bg p-3 rounded-lg">
+                <div class="text-[11px] text-mut">Output GST</div>
+                <div class="text-sm font-bold tabular-nums mt-0.5">${fmtINR(m.outputGst)}</div>
+              </div>
+              <div class="subtle-bg p-3 rounded-lg">
+                <div class="text-[11px] text-mut">Input GST (ITC)</div>
+                <div class="text-sm font-bold tabular-nums mt-0.5">${fmtINR(m.inputGst)}</div>
+              </div>
+              <div class="subtle-bg p-3 rounded-lg">
+                <div class="text-[11px] text-mut">Est. Net Liability</div>
+                <div class="text-sm font-bold tabular-nums mt-0.5">${m.gstLiability.scaled > 0n ? fmtINR(m.gstLiability) : fmtINR('0')}</div>
+              </div>
+              <div class="subtle-bg p-3 rounded-lg">
+                <div class="text-[11px] text-mut">Company GSTIN</div>
+                <div class="text-xs font-mono font-bold mt-1 truncate">${escHtml(ERP.company.gstin || 'Not Set')}</div>
+              </div>
+              <div class="subtle-bg p-3 rounded-lg">
+                <div class="text-[11px] text-mut">e-Invoice Pending</div>
+                <div class="text-sm font-bold mt-0.5">${m.pendingEinvoices} B2B</div>
+              </div>
+              <div class="subtle-bg p-3 rounded-lg">
+                <div class="text-[11px] text-mut">e-Way Pending</div>
+                <div class="text-sm font-bold mt-0.5">${m.pendingEway} Bills</div>
+              </div>
+            </div>
+          </section>
+
+          <section class="surface rounded-xl p-4">
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="text-sm font-semibold">Operations, Inventory & Parties</h2>
+              <button type="button" data-nav="inventory" class="text-xs font-medium underline" style="color: var(--emerald);">Manage Stock</button>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+              <div class="subtle-bg p-3 rounded-lg">
+                <div class="text-[11px] text-mut">Total Stock</div>
+                <div class="text-sm font-bold tabular-nums mt-0.5">${m.totalUnits.toLocaleString('en-IN')}</div>
+              </div>
+              <div class="subtle-bg p-3 rounded-lg">
+                <div class="text-[11px] text-mut">Stock Valuation</div>
+                <div class="text-sm font-bold tabular-nums mt-0.5">${fmtINR(m.stockVal)}</div>
+              </div>
+              <div class="subtle-bg p-3 rounded-lg">
+                <div class="text-[11px] text-mut">Production Batches</div>
+                <div class="text-sm font-bold tabular-nums mt-0.5">${ERP.productionBatches.length}</div>
+              </div>
+              <div class="subtle-bg p-3 rounded-lg">
+                <div class="text-[11px] text-mut">Invoices</div>
+                <div class="text-sm font-bold tabular-nums mt-0.5">${ERP.invoices.length}</div>
+              </div>
+              <div class="subtle-bg p-3 rounded-lg">
+                <div class="text-[11px] text-mut">Customers</div>
+                <div class="text-sm font-bold tabular-nums mt-0.5">${ERP.customers.length}</div>
+              </div>
+              <div class="subtle-bg p-3 rounded-lg">
+                <div class="text-[11px] text-mut">Suppliers</div>
+                <div class="text-sm font-bold tabular-nums mt-0.5">${ERP.suppliers.length}</div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- Live Data Chart & Low Stock Alerts (Proper Empty States) -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="surface rounded-xl p-4 lg:col-span-2">
+            <h3 class="text-sm font-semibold mb-3">Live Financial Breakdown (Revenue vs Purchases vs Expenses vs Profit)</h3>
+            ${m.hasFinancialActivity ? `
+              <div class="relative h-64"><canvas id="finChart"></canvas></div>
+            ` : `
+              <div class="empty-state h-64 subtle-bg rounded-lg">
+                <i data-lucide="bar-chart-3" class="w-8 h-8 text-mut mb-2"></i>
+                <div class="text-sm font-semibold">No transactions recorded yet.</div>
+                <p class="text-xs text-mut mt-1 max-w-sm">Once you record sales invoices, purchase bills, or operating expenses, this chart will populate automatically from your real ledger.</p>
+              </div>
+            `}
+          </div>
+
+          <div class="surface rounded-xl p-4">
+            <h3 class="text-sm font-semibold mb-3">Low-Stock Reorder Alerts</h3>
+            ${ERP.products.length === 0 ? `
+              <div class="empty-state py-10 subtle-bg rounded-lg">
+                <i data-lucide="package-open" class="w-7 h-7 text-mut mb-2"></i>
+                <div class="text-xs font-semibold">No products added yet.</div>
+                <button type="button" data-nav="inventory" class="btn-secondary px-3 py-1.5 rounded-lg text-xs mt-3">Add First Product</button>
+              </div>
+            ` : m.lowStock.length === 0 ? `
+              <div class="empty-state py-10 subtle-bg rounded-lg">
+                <i data-lucide="check-circle-2" class="w-7 h-7 mb-2" style="color: var(--success);"></i>
+                <div class="text-xs font-semibold">All SKUs are above reorder levels.</div>
+              </div>
+            ` : `
+              <div class="space-y-2">
+                ${m.lowStock.map(p => `
+                  <div class="p-2.5 rounded-lg subtle-bg flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                      <div class="text-xs font-semibold truncate">${escHtml(p.name)}</div>
+                      <div class="text-[11px] text-mut">${escHtml(p.sku)} • Reorder: ${p.reorder}</div>
+                    </div>
+                    <span class="badge badge-danger">${p.stock} left</span>
+                  </div>
+                `).join('')}
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+
+      document.getElementById('dashNewInvBtn').addEventListener('click', openNewInvoiceModal);
+      main.querySelectorAll('button[data-nav]').forEach(b => b.addEventListener('click', () => {
+        ERP.activeView = b.dataset.nav;
+        renderAll();
+      }));
+
+      if (m.hasFinancialActivity) {
+        const canvas = document.getElementById('finChart');
+        if (canvas) {
+          const ctx = canvas.getContext('2d');
+          chartInstances.push(new Chart(ctx, {
+            type: 'bar',
+            data: {
+              labels: ['Total Sales', 'Purchases', 'Gross Profit', 'Expenses', 'Net Profit'],
+              datasets: [{
+                label: 'INR (₹)',
+                data: [
+                  m.totalSales.toNumber(),
+                  m.totalPurchases.toNumber(),
+                  m.grossProfit.toNumber(),
+                  m.totalExpenses.toNumber(),
+                  m.netProfit.toNumber()
+                ],
+                backgroundColor: ['#0B4F3A', '#64748B', '#13795B', '#C8A96A', '#067647'],
+                borderRadius: 6
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: { legend: { display: false } },
+              scales: { y: { beginAtZero: true } }
+            }
+          }));
+        }
+      }
+    }
+
+    // ---- INTELLIGENT BILLING VIEW ----
+    function renderBilling(main) {
+      main.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h1 class="text-xl font-bold">Intelligent Billing Engine</h1>
+            <p class="text-xs text-sec mt-0.5">Decimal-safe Indian GST invoicing with automatic CGST/SGST vs IGST split, stock deduction, printing & GL posting.</p>
+          </div>
+          <button id="openInvoiceModalBtn" type="button" class="btn-primary px-3.5 py-2 rounded-lg text-xs font-semibold flex items-center gap-1.5">
+            <i data-lucide="file-plus" class="w-4 h-4"></i> New Invoice / Note
+          </button>
+        </div>
+
+        <div class="surface rounded-xl overflow-hidden">
+          <div class="p-3 border-b border-theme flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <select id="billFilterStatus" class="input-field w-auto text-xs py-1.5">
+                <option value="all">All Statuses</option>
+                <option value="posted">Unpaid (Posted)</option>
+                <option value="partially_paid">Partially Paid</option>
+                <option value="paid">Paid</option>
+              </select>
+            </div>
+            <div class="text-xs text-mut">${ERP.invoices.length} document(s) in FY ${escHtml(getCurrentFYCode())}</div>
+          </div>
+
+          ${ERP.invoices.length === 0 ? `
+            <div class="empty-state">
+              <i data-lucide="file-text" class="w-8 h-8 text-mut mb-2"></i>
+              <div class="text-sm font-semibold">No invoices recorded yet.</div>
+              <p class="text-xs text-mut mt-1 max-w-md">Add at least one product and one customer first, then create your first GST Tax Invoice, Bill of Supply, Proforma, Credit Note, or Delivery Challan.</p>
+              <div class="flex flex-wrap gap-2 mt-3">
+                <button type="button" data-go="inventory" class="btn-secondary px-3 py-1.5 rounded-lg text-xs">Add Products</button>
+                <button type="button" data-go="parties" class="btn-secondary px-3 py-1.5 rounded-lg text-xs">Add Customers</button>
+                <button type="button" id="emptyNewInvBtn" class="btn-primary px-3 py-1.5 rounded-lg text-xs font-semibold">Create Invoice</button>
+              </div>
+            </div>
+          ` : `
+            <div class="overflow-x-auto">
+              <table class="erp-table">
+                <thead>
+                  <tr>
+                    <th>Invoice #</th>
+                    <th>Date</th>
+                    <th>Customer</th>
+                    <th>Supply</th>
+                    <th class="text-right">Taxable</th>
+                    <th class="text-right">GST</th>
+                    <th class="text-right">Grand Total</th>
+                    <th class="text-right">Balance Due</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="billingTableBody"></tbody>
+              </table>
+            </div>
+          `}
+        </div>
+      `;
+
+      document.getElementById('openInvoiceModalBtn').addEventListener('click', openNewInvoiceModal);
+      const emptyNewBtn = document.getElementById('emptyNewInvBtn');
+      if (emptyNewBtn) emptyNewBtn.addEventListener('click', openNewInvoiceModal);
+      main.querySelectorAll('button[data-go]').forEach(b => b.addEventListener('click', () => {
+        ERP.activeView = b.dataset.go;
+        renderAll();
+      }));
+
+      if (ERP.invoices.length > 0) {
+        const filterEl = document.getElementById('billFilterStatus');
+        const paintRows = () => {
+          const f = filterEl.value;
+          const rows = ERP.invoices.filter(i => f === 'all' || i.status === f);
+          const tbody = document.getElementById('billingTableBody');
+          if (!rows.length) {
+            tbody.innerHTML = `<tr><td colspan="10" class="text-center text-xs text-mut py-6">No invoices match the selected status filter.</td></tr>`;
+            return;
+          }
+          tbody.innerHTML = rows.map(inv => {
+            const cust = ERP.customers.find(c => c.id === inv.customerId);
+            const gstTot = new Decimal(inv.cgstTotal).add(inv.sgstTotal).add(inv.igstTotal);
+            const bal = new Decimal(inv.grandTotal).sub(inv.amountPaid || '0');
+            const statusCls = inv.status === 'paid' ? 'badge-success' : inv.status === 'partially_paid' ? 'badge-warning' : 'badge-danger';
+            return `
+              <tr>
+                <td class="font-mono font-semibold text-xs">${escHtml(inv.number)}<div class="text-[10px] text-mut uppercase">${escHtml(inv.docType.replace('_', ' '))}</div></td>
+                <td class="text-xs whitespace-nowrap">${escHtml(inv.date)}</td>
+                <td class="text-xs font-medium">${escHtml(cust ? cust.name : inv.customerName || 'Customer')}<div class="text-[10px] text-mut font-mono">${escHtml((cust && cust.gstin) || 'B2C / Unregistered')}</div></td>
+                <td><span class="badge ${inv.isInterstate ? 'badge-gold' : 'badge-emerald'}">${inv.isInterstate ? 'IGST (Inter)' : 'CGST+SGST'}</span></td>
+                <td class="text-right tabular-nums">${fmtINR(inv.taxableTotal)}</td>
+                <td class="text-right tabular-nums">${fmtINR(gstTot)}</td>
+                <td class="text-right tabular-nums font-semibold">${fmtINR(inv.grandTotal)}</td>
+                <td class="text-right tabular-nums font-semibold">${fmtINR(bal)}</td>
+                <td><span class="badge ${statusCls}">${escHtml(inv.status.replace('_', ' '))}</span></td>
+                <td class="whitespace-nowrap">
+                  <button type="button" data-preview="${escHtml(inv.id)}" class="btn-secondary px-2 py-1 rounded text-[11px] mr-1">View / Print</button>
+                  ${bal.scaled > 0n && inv.docType !== 'proforma' && inv.docType !== 'delivery_challan' && inv.docType !== 'credit_note'
+                    ? `<button type="button" data-pay="${escHtml(inv.id)}" class="btn-primary px-2 py-1 rounded text-[11px]">Pay</button>` : ''}
+                </td>
+              </tr>
+            `;
+          }).join('');
+          tbody.querySelectorAll('button[data-preview]').forEach(b => b.addEventListener('click', () => openInvoicePreview(b.dataset.preview)));
+          tbody.querySelectorAll('button[data-pay]').forEach(b => b.addEventListener('click', () => openPaymentModal(b.dataset.pay)));
+        };
+        filterEl.addEventListener('change', paintRows);
+        paintRows();
+      }
+    }
+
+    function openNewInvoiceModal() {
+      const sellable = ERP.products.filter(x => x.type !== 'raw_material');
+      if (ERP.customers.length === 0) {
+        showToast('Please register at least one customer in CRM & Suppliers before creating an invoice.', 'warning');
+        ERP.activeView = 'parties';
+        renderAll();
+        return;
+      }
+      if (sellable.length === 0) {
+        showToast('Please add at least one sellable product in Products & Inventory before creating an invoice.', 'warning');
+        ERP.activeView = 'inventory';
+        renderAll();
+        return;
+      }
+
+      const draftLines = [{ productId: sellable[0].id, qty: 1, discount: '0' }];
+
+      const renderEditor = () => {
+        const custId = document.getElementById('invCust')?.value || ERP.customers[0].id;
+        const docType = document.getElementById('invDocType')?.value || 'tax_invoice';
+        const shipping = document.getElementById('invShipping')?.value || '0';
+        const cust = ERP.customers.find(c => c.id === custId) || ERP.customers[0];
+        const origin = getActiveOriginContext();
+        const isInterstate = Boolean(origin.stateCode && cust.stateCode && cust.stateCode !== origin.stateCode);
+
+        let subTaxable = new Decimal('0'), totCgst = new Decimal('0'), totSgst = new Decimal('0'), totIgst = new Decimal('0');
+        const linesHtml = draftLines.map((line, idx) => {
+          const p = sellable.find(x => x.id === line.productId) || sellable[0];
+          line.productId = p.id;
+          const rate = cust.priceTier === 'distributor' ? p.distributor : cust.priceTier === 'wholesale' ? p.wholesale : p.retail;
+          let calc;
+          try {
+            calc = calculateGstLine({
+              quantity: line.qty || '0',
+              unitPrice: rate || '0',
+              discountAmount: line.discount || '0',
+              gstRatePercent: docType === 'bill_of_supply' ? '0' : (p.gstRate || '0'),
+              isInterstate
+            });
+          } catch (e) {
+            calc = { taxableValue: '0.00', cgstAmount: '0.00', sgstAmount: '0.00', igstAmount: '0.00', lineTotal: '0.00' };
+          }
+          subTaxable = subTaxable.add(calc.taxableValue);
+          totCgst = totCgst.add(calc.cgstAmount);
+          totSgst = totSgst.add(calc.sgstAmount);
+          totIgst = totIgst.add(calc.igstAmount);
+          return `
+            <tr class="border-b border-theme">
+              <td class="py-2 pr-2 min-w-[160px]">
+                <select data-line-prod="${idx}" class="input-field text-xs py-1">
+                  ${sellable.map(pr => `<option value="${escHtml(pr.id)}" ${pr.id === line.productId ? 'selected' : ''}>${escHtml(pr.name)} (Stk: ${pr.stock})</option>`).join('')}
+                </select>
+              </td>
+              <td class="py-2 pr-2 w-20"><input data-line-qty="${idx}" type="number" min="1" value="${line.qty}" class="input-field text-xs py-1 text-right" /></td>
+              <td class="py-2 pr-2 text-right text-xs tabular-nums whitespace-nowrap">${fmtINR(rate)}</td>
+              <td class="py-2 pr-2 w-24"><input data-line-disc="${idx}" type="number" min="0" step="0.01" value="${line.discount}" class="input-field text-xs py-1 text-right" /></td>
+              <td class="py-2 pr-2 text-right text-xs tabular-nums font-semibold whitespace-nowrap">${fmtINR(calc.lineTotal)}</td>
+              <td class="py-2 text-right"><button type="button" data-line-del="${idx}" class="text-sm text-red-600 font-bold px-1.5">&times;</button></td>
+            </tr>
+          `;
+        }).join('');
+
+        const shipDec = new Decimal(shipping || '0');
+        const exactTotal = subTaxable.add(totCgst).add(totSgst).add(totIgst).add(shipDec);
+        const roundedGrand = exactTotal.round(0);
+        const roundOff = roundedGrand.sub(exactTotal);
+
+        document.getElementById('invLinesTbody').innerHTML = linesHtml;
+        const taxLabel = !origin.stateCode
+          ? 'Intra-State Default (Configure Company State in GST Centre for Inter-State Detection)'
+          : isInterstate
+            ? `Inter-State (${origin.stateName || origin.stateCode} → ${cust.stateName || cust.stateCode}) • IGST`
+            : `Intra-State (${cust.stateName || origin.stateName}) • CGST + SGST`;
+        document.getElementById('invTaxBadge').textContent = taxLabel;
+        document.getElementById('invSummaryBox').innerHTML = `
+          <div class="flex justify-between text-xs"><span>Taxable Value</span><span class="tabular-nums">${fmtINR(subTaxable)}</span></div>
+          ${isInterstate
+            ? `<div class="flex justify-between text-xs"><span>IGST</span><span class="tabular-nums">${fmtINR(totIgst)}</span></div>`
+            : `<div class="flex justify-between text-xs"><span>CGST</span><span class="tabular-nums">${fmtINR(totCgst)}</span></div>
+               <div class="flex justify-between text-xs"><span>SGST</span><span class="tabular-nums">${fmtINR(totSgst)}</span></div>`}
+          <div class="flex justify-between text-xs"><span>Shipping</span><span class="tabular-nums">${fmtINR(shipDec)}</span></div>
+          <div class="flex justify-between text-xs"><span>Round-Off</span><span class="tabular-nums">${roundOff.toFixed(2)}</span></div>
+          <div class="flex justify-between text-sm font-bold pt-2 border-t border-theme"><span>Grand Total</span><span class="tabular-nums">${fmtINR(roundedGrand)}</span></div>
+        `;
+
+        document.querySelectorAll('[data-line-prod]').forEach(el => el.addEventListener('change', e => {
+          draftLines[e.target.dataset.lineProd].productId = e.target.value;
+          renderEditor();
+        }));
+        document.querySelectorAll('[data-line-qty]').forEach(el => el.addEventListener('input', e => {
+          draftLines[e.target.dataset.lineQty].qty = Math.max(1, Number(e.target.value) || 1);
+          renderEditor();
+        }));
+        document.querySelectorAll('[data-line-disc]').forEach(el => el.addEventListener('input', e => {
+          draftLines[e.target.dataset.lineDisc].discount = e.target.value || '0';
+          renderEditor();
+        }));
+        document.querySelectorAll('[data-line-del]').forEach(el => el.addEventListener('click', e => {
+          if (draftLines.length > 1) {
+            draftLines.splice(Number(e.target.dataset.lineDel), 1);
+            renderEditor();
+          }
+        }));
+      };
+
+      const today = todayISO();
+      openModal('New GST Invoice / Document', `
+        <div class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div>
+              <label class="text-xs font-medium text-sec block mb-1">Document Type</label>
+              <select id="invDocType" class="input-field text-xs">
+                <option value="tax_invoice">GST Tax Invoice</option>
+                <option value="bill_of_supply">Bill of Supply (0%)</option>
+                <option value="proforma">Proforma Invoice</option>
+                <option value="credit_note">Credit Note</option>
+                <option value="debit_note">Debit Note</option>
+                <option value="delivery_challan">Delivery Challan</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-xs font-medium text-sec block mb-1">Customer (Auto Price Tier)</label>
+              <select id="invCust" class="input-field text-xs">
+                ${ERP.customers.map(c => `<option value="${escHtml(c.id)}">${escHtml(c.name)} (${escHtml(c.priceTier)})</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="text-xs font-medium text-sec block mb-1">Invoice Date</label>
+              <input id="invDate" type="date" value="${today}" class="input-field text-xs" />
+            </div>
+            <div>
+              <label class="text-xs font-medium text-sec block mb-1">Shipping Charges (₹)</label>
+              <input id="invShipping" type="number" min="0" step="0.01" value="0" class="input-field text-xs" />
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="invTaxBadge" class="badge badge-emerald"></span>
+            <button id="addInvLineBtn" type="button" class="btn-secondary px-2.5 py-1.5 rounded text-xs">+ Add Product Line</button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left">
+              <thead><tr class="text-[11px] text-mut border-b border-theme">
+                <th class="pb-1.5">Product</th><th class="pb-1.5 text-right">Qty</th><th class="pb-1.5 text-right">Rate</th><th class="pb-1.5 text-right">Disc (₹)</th><th class="pb-1.5 text-right">Line Total</th><th></th>
+              </tr></thead>
+              <tbody id="invLinesTbody"></tbody>
+            </table>
+          </div>
+          <div id="invSummaryBox" class="subtle-bg rounded-lg p-3.5 space-y-1.5 ml-auto max-w-xs"></div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button id="cancelInvBtn" type="button" class="btn-secondary px-4 py-2 rounded-lg text-xs">Cancel</button>
+            <button id="postInvBtn" type="button" class="btn-primary px-4 py-2 rounded-lg text-xs font-semibold">Post Invoice Atomically</button>
+          </div>
+        </div>
+      `, 'max-w-3xl');
+
+      document.getElementById('invCust').addEventListener('change', renderEditor);
+      document.getElementById('invDocType').addEventListener('change', renderEditor);
+      document.getElementById('invShipping').addEventListener('input', renderEditor);
+      document.getElementById('addInvLineBtn').addEventListener('click', () => {
+        draftLines.push({ productId: sellable[0].id, qty: 1, discount: '0' });
+        renderEditor();
+      });
+      document.getElementById('cancelInvBtn').addEventListener('click', closeModal);
+
+      document.getElementById('postInvBtn').addEventListener('click', () => {
+        try {
+          const idemKey = uuid();
+          if (idempotencyKeys.has(idemKey)) return;
+          const cust = ERP.customers.find(c => c.id === document.getElementById('invCust').value);
+          if (!cust) throw new Error('Please select a valid customer.');
+          const docType = document.getElementById('invDocType').value;
+          const invDate = document.getElementById('invDate').value || todayISO();
+          const shipping = new Decimal(document.getElementById('invShipping').value || '0');
+          if (shipping.scaled < 0n) throw new Error('Shipping charges cannot be negative.');
+          const origin = getActiveOriginContext();
+          const isInterstate = Boolean(origin.stateCode && cust.stateCode && cust.stateCode !== origin.stateCode);
+
+          if (docType !== 'proforma' && docType !== 'credit_note') {
+            for (const l of draftLines) {
+              const p = ERP.products.find(x => x.id === l.productId);
+              if (!p) throw new Error('Selected product not found.');
+              if (Number(l.qty) <= 0) throw new Error(`Quantity for ${p.name} must be at least 1.`);
+              if (Number(l.qty) > Number(p.stock)) throw new Error(`Insufficient stock for ${p.name} (Available: ${p.stock}).`);
+            }
+          }
+
+          let subTaxable = new Decimal('0'), totCgst = new Decimal('0'), totSgst = new Decimal('0'), totIgst = new Decimal('0'), cogs = new Decimal('0');
+          const postedItems = draftLines.map(l => {
+            const p = ERP.products.find(x => x.id === l.productId);
+            const rate = cust.priceTier === 'distributor' ? p.distributor : cust.priceTier === 'wholesale' ? p.wholesale : p.retail;
+            const c = calculateGstLine({
+              quantity: l.qty,
+              unitPrice: rate,
+              discountAmount: l.discount || '0',
+              gstRatePercent: docType === 'bill_of_supply' ? '0' : (p.gstRate || '0'),
+              isInterstate
+            });
+            subTaxable = subTaxable.add(c.taxableValue);
+            totCgst = totCgst.add(c.cgstAmount);
+            totSgst = totSgst.add(c.sgstAmount);
+            totIgst = totIgst.add(c.igstAmount);
+            cogs = cogs.add(new Decimal(l.qty).mul(p.mfgCost || '0'));
+            return {
+              productId: p.id,
+              productName: p.name,
+              hsn: p.hsn || '',
+              qty: Number(l.qty),
+              unitPrice: rate,
+              discount: l.discount || '0',
+              gstRate: docType === 'bill_of_supply' ? '0' : (p.gstRate || '0'),
+              taxable: c.taxableValue,
+              lineTotal: c.lineTotal
+            };
+          });
+
+          const exactTotal = subTaxable.add(totCgst).add(totSgst).add(totIgst).add(shipping);
+          const grand = exactTotal.round(0);
+          const roundOff = grand.sub(exactTotal);
+
+          if (docType !== 'proforma') {
+            postedItems.forEach(item => {
+              const p = ERP.products.find(x => x.id === item.productId);
+              if (p) p.stock = docType === 'credit_note' ? Number(p.stock) + item.qty : Number(p.stock) - item.qty;
+            });
+          }
+
+          const fy = getCurrentFYCode();
+          ERP.invoiceSeq[docType] = (ERP.invoiceSeq[docType] || 0) + 1;
+          const prefixMap = {
+            tax_invoice: `KBC/${fy}/`,
+            bill_of_supply: `BOS/${fy}/`,
+            proforma: `PRO/${fy}/`,
+            credit_note: `CN/${fy}/`,
+            debit_note: `DN/${fy}/`,
+            delivery_challan: `DC/${fy}/`
+          };
+          const invNo = `${prefixMap[docType]}${String(ERP.invoiceSeq[docType]).padStart(4, '0')}`;
+
+          const newInv = {
+            id: `inv-${Date.now()}`,
+            number: invNo,
+            docType,
+            date: invDate,
+            dueDate: addDaysISO(invDate, 15),
+            customerId: cust.id,
+            customerName: cust.name,
+            isInterstate,
+            isB2B: Boolean(cust.gstin),
+            status: 'posted',
+            einvoiceStatus: cust.gstin && docType === 'tax_invoice' ? 'pending' : 'not_applicable',
+            ewayStatus: grand.toNumber() > 50000 ? 'pending' : 'not_applicable',
+            taxableTotal: subTaxable.toFixed(2),
+            cgstTotal: totCgst.toFixed(2),
+            sgstTotal: totSgst.toFixed(2),
+            igstTotal: totIgst.toFixed(2),
+            shipping: shipping.toFixed(2),
+            roundOff: roundOff.toFixed(2),
+            grandTotal: grand.toFixed(2),
+            amountPaid: '0.00',
+            cogsTotal: cogs.toFixed(2),
+            items: postedItems
+          };
+
+          if (docType === 'tax_invoice' || docType === 'bill_of_supply' || docType === 'debit_note') {
+            const glLines = [
+              { account: '1100 Accounts Receivable', debit: grand.toFixed(2), credit: '0.00' },
+              { account: '4001 Sales Revenue', debit: '0.00', credit: subTaxable.add(shipping).add(roundOff).toFixed(2) }
+            ];
+            if (totCgst.scaled > 0n) glLines.push({ account: '2101 Output CGST Payable', debit: '0.00', credit: totCgst.toFixed(2) });
+            if (totSgst.scaled > 0n) glLines.push({ account: '2102 Output SGST Payable', debit: '0.00', credit: totSgst.toFixed(2) });
+            if (totIgst.scaled > 0n) glLines.push({ account: '2103 Output IGST Payable', debit: '0.00', credit: totIgst.toFixed(2) });
+            postBalancedJournal({ type: 'sales', date: invDate, narration: `Invoice ${invNo} — ${cust.name}`, lines: glLines });
+          } else if (docType === 'credit_note') {
+            const glLines = [
+              { account: '4001 Sales Revenue', debit: subTaxable.add(shipping).add(roundOff).toFixed(2), credit: '0.00' },
+              { account: '1100 Accounts Receivable', debit: '0.00', credit: grand.toFixed(2) }
+            ];
+            if (totCgst.scaled > 0n) glLines.push({ account: '2101 Output CGST Payable', debit: totCgst.toFixed(2), credit: '0.00' });
+            if (totSgst.scaled > 0n) glLines.push({ account: '2102 Output SGST Payable', debit: totSgst.toFixed(2), credit: '0.00' });
+            if (totIgst.scaled > 0n) glLines.push({ account: '2103 Output IGST Payable', debit: totIgst.toFixed(2), credit: '0.00' });
+            postBalancedJournal({ type: 'credit_note', date: invDate, narration: `Credit Note ${invNo} — ${cust.name}`, lines: glLines });
+          }
+
+          idempotencyKeys.add(idemKey);
+          ERP.invoices.unshift(newInv);
+          logAudit('INVOICE_POSTED', 'invoices', `Posted ${invNo} (${fmtINR(grand)}) for ${cust.name}`);
+          saveState();
+          closeModal();
+          showToast(`Document ${invNo} posted and saved.`);
+          renderAll();
+        } catch (err) {
+          showToast(err.message, 'error');
+        }
+      });
+
+      renderEditor();
+    }
+
+    function openInvoicePreview(invId) {
+      const inv = ERP.invoices.find(i => i.id === invId);
+      if (!inv) return;
+      const cust = ERP.customers.find(c => c.id === inv.customerId);
+      const origin = getActiveOriginContext();
+      const docTitleMap = {
+        tax_invoice: 'TAX INVOICE',
+        bill_of_supply: 'BILL OF SUPPLY',
+        proforma: 'PROFORMA INVOICE',
+        credit_note: 'CREDIT NOTE',
+        debit_note: 'DEBIT NOTE',
+        delivery_challan: 'DELIVERY CHALLAN'
+      };
+
+      const invoiceHtml = `
+        <div class="space-y-4 text-xs">
+          <div class="flex flex-wrap justify-between items-start gap-3 border-b border-theme pb-3">
+            <div>
+              <div class="text-base font-bold" style="color: var(--emerald);">${escHtml(ERP.company.name)}</div>
+              <div class="text-sec">${escHtml(origin.address || 'Registered Address Not Configured')}</div>
+              <div class="text-sec">State: ${escHtml(origin.stateName || 'Not Set')} ${origin.stateCode ? `(${escHtml(origin.stateCode)})` : ''}</div>
+              <div class="font-mono mt-0.5">GSTIN: ${escHtml(origin.gstin || 'Not Configured')} ${origin.fssai ? `• FSSAI: ${escHtml(origin.fssai)}` : ''}</div>
+            </div>
+            <div class="text-right">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-sec">${escHtml(docTitleMap[inv.docType] || 'INVOICE')}</div>
+              <div class="font-bold text-sm font-mono">${escHtml(inv.number)}</div>
+              <div>Date: ${escHtml(inv.date)}</div>
+              <div>Due: ${escHtml(inv.dueDate)}</div>
+            </div>
+          </div>
+
+          <div class="subtle-bg p-3 rounded-lg flex flex-wrap justify-between gap-3">
+            <div>
+              <div class="text-mut uppercase text-[10px]">Bill To</div>
+              <div class="font-semibold">${escHtml(cust ? cust.name : inv.customerName || 'Customer')}</div>
+              <div>State: ${escHtml((cust && cust.stateName) || 'Not Specified')} ${cust && cust.stateCode ? `(${escHtml(cust.stateCode)})` : ''}</div>
+              <div class="font-mono">GSTIN: ${escHtml((cust && cust.gstin) || 'Unregistered / B2C')}</div>
+            </div>
+            <div class="text-right">
+              <div class="text-mut uppercase text-[10px]">e-Invoice IRN Status</div>
+              <div class="font-mono text-[11px]">${inv.einvoiceStatus === 'not_applicable' ? 'Not Applicable' : 'Pending Authorized IRP Submission'}</div>
+              <div class="text-mut uppercase text-[10px] mt-1.5">E-Way Bill Status</div>
+              <div class="font-mono text-[11px]">${inv.ewayStatus === 'not_applicable' ? 'Not Required' : 'Pending Authorized NIC Generation'}</div>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="erp-table">
+              <thead><tr><th>Product</th><th>HSN</th><th class="text-right">Qty</th><th class="text-right">Rate</th><th class="text-right">GST %</th><th class="text-right">Taxable</th><th class="text-right">Total</th></tr></thead>
+              <tbody>
+                ${inv.items.map(it => {
+                  const p = ERP.products.find(x => x.id === it.productId);
+                  return `<tr>
+                    <td>${escHtml(it.productName || (p && p.name) || 'Item')}</td>
+                    <td class="font-mono">${escHtml(it.hsn || (p && p.hsn) || '-')}</td>
+                    <td class="text-right tabular-nums">${it.qty}</td>
+                    <td class="text-right tabular-nums">${fmtINR(it.unitPrice)}</td>
+                    <td class="text-right tabular-nums">${escHtml(it.gstRate || '0')}%</td>
+                    <td class="text-right tabular-nums">${fmtINR(it.taxable)}</td>
+                    <td class="text-right tabular-nums font-semibold">${fmtINR(it.lineTotal)}</td>
+                  </tr>`;
+                }).join('')}
+              </tbody>
+            </table>
+          </div>
+
+          <div class="flex flex-wrap justify-between items-end gap-4 pt-2">
+            <div class="text-[11px] text-sec space-y-0.5 max-w-xs">
+              ${ERP.company.bankName ? `<div><strong>Bank:</strong> ${escHtml(ERP.company.bankName)}</div>` : ''}
+              ${ERP.company.bankAccount ? `<div class="font-mono"><strong>A/C:</strong> ${escHtml(ERP.company.bankAccount)} ${ERP.company.bankIfsc ? `• IFSC: ${escHtml(ERP.company.bankIfsc)}` : ''}</div>` : ''}
+              ${ERP.company.upiId ? `<div class="font-mono"><strong>UPI:</strong> ${escHtml(ERP.company.upiId)}</div>` : ''}
+              <div class="pt-2"><strong>Authorized Owner:</strong> ${escHtml(ERP.owner.name)} (${escHtml(ERP.owner.role)})</div>
+              <div>For <strong>${escHtml(ERP.company.name)}</strong></div>
+            </div>
+            <div class="w-64 space-y-1">
+              <div class="flex justify-between"><span>Taxable Total</span><span class="tabular-nums">${fmtINR(inv.taxableTotal)}</span></div>
+              ${inv.isInterstate
+                ? `<div class="flex justify-between"><span>IGST</span><span class="tabular-nums">${fmtINR(inv.igstTotal)}</span></div>`
+                : `<div class="flex justify-between"><span>CGST</span><span class="tabular-nums">${fmtINR(inv.cgstTotal)}</span></div>
+                   <div class="flex justify-between"><span>SGST</span><span class="tabular-nums">${fmtINR(inv.sgstTotal)}</span></div>`}
+              ${new Decimal(inv.shipping || '0').scaled > 0n ? `<div class="flex justify-between"><span>Shipping</span><span class="tabular-nums">${fmtINR(inv.shipping)}</span></div>` : ''}
+              <div class="flex justify-between"><span>Round-Off</span><span class="tabular-nums">${escHtml(inv.roundOff || '0.00')}</span></div>
+              <div class="flex justify-between font-bold text-sm pt-1.5 border-t border-theme"><span>Grand Total</span><span class="tabular-nums">${fmtINR(inv.grandTotal)}</span></div>
+              <div class="flex justify-between text-sec"><span>Amount Paid</span><span class="tabular-nums">${fmtINR(inv.amountPaid)}</span></div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      openModal(`Document Preview — ${inv.number}`, `
+        ${invoiceHtml}
+        <div class="flex justify-end gap-2 pt-4 mt-4 border-t border-theme no-print">
+          <button id="printInvBtn" type="button" class="btn-primary px-4 py-2 rounded-lg text-xs font-semibold flex items-center gap-1.5">
+            <i data-lucide="printer" class="w-4 h-4"></i> Print / Save PDF
+          </button>
+        </div>
+      `, 'max-w-3xl');
+
+      document.getElementById('printInvBtn').addEventListener('click', () => {
+        const printArea = document.getElementById('printInvoiceArea');
+        printArea.innerHTML = invoiceHtml;
+        printArea.classList.remove('hidden');
+        window.print();
+        setTimeout(() => {
+          printArea.classList.add('hidden');
+          printArea.innerHTML = '';
+        }, 500);
+      });
+    }
+
+    // ---- GST COMMAND CENTRE VIEW ----
+    function renderGst(main) {
+      const m = computeMetrics();
+      const b2bInvoices = ERP.invoices.filter(i => i.isB2B && i.docType === 'tax_invoice');
+      const ewayEligible = ERP.invoices.filter(i => new Decimal(i.grandTotal).toNumber() > 50000);
+      const c = ERP.company;
+
+      main.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h1 class="text-xl font-bold">GST Compliance Command Centre</h1>
+            <p class="text-xs text-sec mt-0.5">Company & branch GSTIN setup, CGST/SGST/IGST registers, GSTR-1/3B/2B preparation, e-Invoice & E-Way Bill workspace.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="exportGstr1Btn" type="button" class="btn-primary px-3 py-2 rounded-lg text-xs font-semibold flex items-center gap-1.5">
+              <i data-lucide="download" class="w-4 h-4"></i> Export GSTR-1 JSON
+            </button>
+            <button id="exportGstr3bBtn" type="button" class="btn-secondary px-3 py-2 rounded-lg text-xs font-semibold flex items-center gap-1.5">
+              <i data-lucide="file-spreadsheet" class="w-4 h-4"></i> Export GSTR-3B JSON
+            </button>
+            <button id="exportEinvoiceBtn" type="button" class="btn-secondary px-3 py-2 rounded-lg text-xs font-semibold flex items-center gap-1.5">
+              <i data-lucide="file-code" class="w-4 h-4"></i> Export NIC e-Invoice JSON
+            </button>
+          </div>
+        </div>
+
+        <!-- Honest API Status Banner -->
+        <div class="surface rounded-xl p-4 border-l-4 border-l-[#B54708] flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider" style="color: var(--warning);">Authorized GSP / IRP / NIC API Status: Not Connected</div>
+            <p class="text-xs text-sec mt-1">No server-side GSP/IRP API credentials are configured in this standalone browser app. This ERP will <strong>never fabricate</strong> GSTIN verifications, IRNs, signed QR codes, E-Way Bill numbers, or return filing ARNs. Use the JSON exports for official GSTN/IRP portal review and upload.</p>
+          </div>
+          <span class="badge badge-warning">Offline Preparation Mode</span>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          ${kpiCard('Output CGST + SGST', fmtINR(m.outCgst.add(m.outSgst)), 'Intra-state sales tax', 'emerald')}
+          ${kpiCard('Output IGST', fmtINR(m.outIgst), 'Inter-state sales tax', 'gold')}
+          ${kpiCard('Eligible Input ITC', fmtINR(m.inputGst), `From ${ERP.purchaseBills.length} purchase bill(s)`, 'success')}
+          ${kpiCard('Estimated Net Liability', m.gstLiability.scaled > 0n ? fmtINR(m.gstLiability) : fmtINR('0'), 'Output GST minus ITC', 'warning')}
+        </div>
+
+        <!-- Company GSTIN & Business Registration Configuration (All Blank By Default) -->
+        <div class="surface rounded-xl p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h2 class="text-sm font-semibold">Company GSTIN & Business Registration Details</h2>
+              <p class="text-xs text-sec mt-0.5">Owner: <strong>${escHtml(ERP.owner.name)}</strong> • Enter your official registration details below. All registration slots remain blank until you save them.</p>
+            </div>
+            <span class="badge ${c.gstin ? 'badge-emerald' : 'badge-warning'}">${c.gstin ? 'GSTIN Entered (Unverified — API Off)' : 'Registration Pending'}</span>
+          </div>
+
+          <form id="companyGstForm" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              <div>
+                <label class="text-xs font-medium text-sec block mb-1">Company Legal / Trade Name</label>
+                <input id="cgName" type="text" required value="${escHtml(c.name)}" class="input-field text-xs" />
+              </div>
+              <div>
+                <label class="text-xs font-medium text-sec block mb-1">Company GSTIN (15 Characters)</label>
+                <input id="cgGstin" type="text" maxlength="15" value="${escHtml(c.gstin)}" placeholder="Leave blank until registered" class="input-field text-xs font-mono uppercase" />
+              </div>
+              <div>
+                <label class="text-xs font-medium text-sec block mb-1">GST Registration Type</label>
+                <select id="cgRegType" class="input-field text-xs">
+                  <option value="">-- Select Registration Type --</option>
+                  <option value="Regular" ${c.gstRegType === 'Regular' ? 'selected' : ''}>Regular</option>
+                  <option value="Composition" ${c.gstRegType === 'Composition' ? 'selected' : ''}>Composition</option>
+                  <option value="Unregistered" ${c.gstRegType === 'Unregistered' ? 'selected' : ''}>Unregistered</option>
+                  <option value="Casual Taxable Person" ${c.gstRegType === 'Casual Taxable Person' ? 'selected' : ''}>Casual Taxable Person</option>
+                  <option value="SEZ Unit / Developer" ${c.gstRegType === 'SEZ Unit / Developer' ? 'selected' : ''}>SEZ Unit / Developer</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-xs font-medium text-sec block mb-1">Registered State</label>
+                <select id="cgStateSelect" class="input-field text-xs">${stateOptionsHtml(c.stateCode)}</select>
+              </div>
+              <div>
+                <label class="text-xs font-medium text-sec block mb-1">State Code</label>
+                <input id="cgStateCode" type="text" maxlength="2" value="${escHtml(c.stateCode)}" placeholder="Auto-filled from State" class="input-field text-xs font-mono" />
+              </div>
+              <div>
+                <label class="text-xs font-medium text-sec block mb-1">FSSAI License Number</label>
+                <input id="cgFssai" type="text" maxlength="14" value="${escHtml(c.fssai)}" placeholder="14-digit FSSAI number (optional)" class="input-field text-xs font-mono" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="text-xs font-medium text-sec block mb-1">Registered Business Address</label>
+                <input id="cgAddress" type="text" value="${escHtml(c.registeredAddress)}" placeholder="Enter full registered business address" class="input-field text-xs" />
+              </div>
+              <div>
+                <label class="text-xs font-medium text-sec block mb-1">Business Registration Details (PAN / Udyam / CIN)</label>
+                <input id="cgBizReg" type="text" value="${escHtml(c.businessRegDetails)}" placeholder="e.g., Udyam / Trade License / CIN" class="input-field text-xs" />
+              </div>
+            </div>
+
+            <div class="pt-2 border-t border-theme">
+              <div class="text-xs font-semibold text-sec mb-2">Invoice Bank & Payment Details (Optional — Printed on Invoices)</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                <div><label class="text-[11px] text-mut block mb-1">Bank Name</label><input id="cgBankName" type="text" value="${escHtml(c.bankName)}" placeholder="Bank name" class="input-field text-xs" /></div>
+                <div><label class="text-[11px] text-mut block mb-1">Account Number</label><input id="cgBankAcc" type="text" value="${escHtml(c.bankAccount)}" placeholder="Account number" class="input-field text-xs font-mono" /></div>
+                <div><label class="text-[11px] text-mut block mb-1">IFSC Code</label><input id="cgBankIfsc" type="text" value="${escHtml(c.bankIfsc)}" placeholder="IFSC code" class="input-field text-xs font-mono uppercase" /></div>
+                <div><label class="text-[11px] text-mut block mb-1">UPI ID</label><input id="cgUpi" type="text" value="${escHtml(c.upiId)}" placeholder="Business UPI ID" class="input-field text-xs font-mono" /></div>
+              </div>
+            </div>
+
+            <div class="flex justify-end">
+              <button type="submit" class="btn-primary px-4 py-2 rounded-lg text-xs font-semibold">Save Company Registration</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <!-- Branch GSTINs -->
+          <div class="surface rounded-xl p-4">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <h3 class="text-sm font-semibold">Additional Branches & Branch GSTINs</h3>
+              <button id="addBranchBtn" type="button" class="btn-secondary px-2.5 py-1.5 rounded-lg text-xs font-medium">+ Add Branch</button>
+            </div>
+            ${ERP.branches.length === 0 ? `
+              <div class="empty-state py-8 subtle-bg rounded-lg">
+                <i data-lucide="building-2" class="w-7 h-7 text-mut mb-2"></i>
+                <div class="text-xs font-semibold">No branch locations added yet.</div>
+                <p class="text-[11px] text-mut mt-1">Add factories, mills, depots, or additional GSTIN registrations if your business operates across multiple locations.</p>
+              </div>
+            ` : `
+              <div class="space-y-2.5">
+                ${ERP.branches.map(b => `
+                  <div class="subtle-bg p-3 rounded-lg flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                      <div class="text-xs font-bold">${escHtml(b.name)} ${b.code ? `<span class="text-mut font-mono">(${escHtml(b.code)})</span>` : ''}</div>
+                      <div class="font-mono text-xs mt-0.5">GSTIN: ${escHtml(b.gstin || 'Not Set')} • State: ${escHtml(b.stateName || 'Not Set')} ${b.stateCode ? `(${escHtml(b.stateCode)})` : ''}</div>
+                      <div class="text-[11px] text-sec truncate">${escHtml(b.address || 'No address')} ${b.regType ? `• ${escHtml(b.regType)}` : ''}</div>
+                    </div>
+                    <button type="button" data-del-branch="${escHtml(b.id)}" class="btn-secondary px-2 py-1 rounded text-[11px] text-red-600 shrink-0">Remove</button>
+                  </div>
+                `).join('')}
+              </div>
+            `}
+          </div>
+
+          <!-- B2B e-Invoice & E-Way Queue -->
+          <div class="surface rounded-xl p-4">
+            <h3 class="text-sm font-semibold mb-3">B2B e-Invoice & E-Way Bill Queue</h3>
+            ${b2bInvoices.length === 0 && ewayEligible.length === 0 ? `
+              <div class="empty-state py-8 subtle-bg rounded-lg">
+                <i data-lucide="file-check-2" class="w-7 h-7 text-mut mb-2"></i>
+                <div class="text-xs font-semibold">No B2B e-Invoice or E-Way Bill records yet.</div>
+                <p class="text-[11px] text-mut mt-1">Posted B2B tax invoices and invoices exceeding ₹50,000 will appear here automatically for NIC JSON export or authorized IRP submission.</p>
+              </div>
+            ` : `
+              <div class="overflow-x-auto">
+                <table class="erp-table">
+                  <thead><tr><th>Invoice</th><th class="text-right">Total</th><th>IRN Status</th><th>E-Way (>₹50k)</th></tr></thead>
+                  <tbody>
+                    ${ERP.invoices.filter(i => i.isB2B || new Decimal(i.grandTotal).toNumber() > 50000).map(i => `
+                      <tr>
+                        <td class="font-mono text-xs">${escHtml(i.number)}</td>
+                        <td class="tabular-nums text-xs font-semibold text-right">${fmtINR(i.grandTotal)}</td>
+                        <td><span class="badge ${i.isB2B ? 'badge-warning' : 'badge-emerald'}">${i.isB2B ? 'Pending IRP' : 'N/A (B2C)'}</span></td>
+                        <td><span class="badge ${new Decimal(i.grandTotal).toNumber() > 50000 ? 'badge-warning' : 'badge-emerald'}">${new Decimal(i.grandTotal).toNumber() > 50000 ? 'Required (Pending)' : 'Not Required'}</span></td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            `}
+          </div>
+        </div>
+      `;
+
+      const stateSel = document.getElementById('cgStateSelect');
+      const stateCodeInput = document.getElementById('cgStateCode');
+      stateSel.addEventListener('change', () => {
+        const val = stateSel.value;
+        stateCodeInput.value = val ? val.split('|')[0] : '';
+      });
+
+      document.getElementById('companyGstForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const gstinVal = document.getElementById('cgGstin').value.trim().toUpperCase();
+        const check = validateGstinFormat(gstinVal);
+        if (!check.valid) {
+          showToast('Invalid GSTIN format. A valid Indian GSTIN must be 15 characters (e.g., 2-digit state code + 10-char PAN + 1 + Z + checksum).', 'error');
+          return;
+        }
+        const stVal = stateSel.value;
+        const [stCode, stName] = stVal ? stVal.split('|') : [stateCodeInput.value.trim(), ''];
+        ERP.company.name = document.getElementById('cgName').value.trim() || 'Kerala Balaji Corporation';
+        ERP.company.gstin = gstinVal;
+        ERP.company.gstRegType = document.getElementById('cgRegType').value;
+        ERP.company.stateCode = stateCodeInput.value.trim() || stCode;
+        ERP.company.state = stName;
+        ERP.company.fssai = document.getElementById('cgFssai').value.trim();
+        ERP.company.registeredAddress = document.getElementById('cgAddress').value.trim();
+        ERP.company.businessRegDetails = document.getElementById('cgBizReg').value.trim();
+        ERP.company.bankName = document.getElementById('cgBankName').value.trim();
+        ERP.company.bankAccount = document.getElementById('cgBankAcc').value.trim();
+        ERP.company.bankIfsc = document.getElementById('cgBankIfsc').value.trim().toUpperCase();
+        ERP.company.upiId = document.getElementById('cgUpi').value.trim();
+        logAudit('COMPANY_SETTINGS_UPDATED', 'company', `Updated company registration details (${gstinVal ? 'GSTIN configured' : 'GSTIN blank'})`);
+        saveState();
+        showToast('Company registration details saved.');
+        renderAll();
+      });
+
+      document.getElementById('addBranchBtn').addEventListener('click', () => {
+        openModal('Add Branch & Branch GSTIN', `
+          <form id="branchForm" class="space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div><label class="text-xs text-sec block mb-1">Branch Name</label><input id="brName" required placeholder="Branch / Mill / Depot name" class="input-field text-xs" /></div>
+              <div><label class="text-xs text-sec block mb-1">Branch Code (Optional)</label><input id="brCode" placeholder="Short code" class="input-field text-xs uppercase" /></div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div><label class="text-xs text-sec block mb-1">Branch GSTIN (Leave Blank If Unregistered)</label><input id="brGstin" maxlength="15" placeholder="15-character GSTIN" class="input-field text-xs font-mono uppercase" /></div>
+              <div><label class="text-xs text-sec block mb-1">GST Registration Type</label>
+                <select id="brRegType" class="input-field text-xs">
+                  <option value="">-- Select --</option>
+                  <option value="Regular">Regular</option>
+                  <option value="Composition">Composition</option>
+                  <option value="Unregistered">Unregistered</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div><label class="text-xs text-sec block mb-1">State</label><select id="brState" class="input-field text-xs">${stateOptionsHtml('')}</select></div>
+              <div><label class="text-xs text-sec block mb-1">Branch FSSAI (Optional)</label><input id="brFssai" maxlength="14" placeholder="14-digit FSSAI" class="input-field text-xs font-mono" /></div>
+            </div>
+            <div><label class="text-xs text-sec block mb-1">Branch Address</label><input id="brAddr" placeholder="Branch address" class="input-field text-xs" /></div>
+            <div class="flex justify-end gap-2 pt-2">
+              <button type="submit" class="btn-primary px-4 py-2 rounded-lg text-xs font-semibold">Save Branch</button>
+            </div>
+          </form>
+        `, 'max-w-lg');
+        document.getElementById('branchForm').addEventListener('submit', e => {
+          e.preventDefault();
+          const gstin = document.getElementById('brGstin').value.trim().toUpperCase();
+          if (!validateGstinFormat(gstin).valid) {
+            showToast('Invalid Branch GSTIN format (must be 15 characters).', 'error');
+            return;
+          }
+          const stVal = document.getElementById('brState').value;
+          const [sc, sn] = stVal ? stVal.split('|') : ['', ''];
+          const br = {
+            id: `br-${Date.now()}`,
+            name: document.getElementById('brName').value.trim(),
+            code: document.getElementById('brCode').value.trim().toUpperCase(),
+            gstin,
+            regType: document.getElementById('brRegType').value,
+            stateCode: sc,
+            stateName: sn,
+            fssai: document.getElementById('brFssai').value.trim(),
+            address: document.getElementById('brAddr').value.trim()
+          };
+          ERP.branches.push(br);
+          logAudit('BRANCH_ADDED', 'branches', `Added branch ${br.name}`);
+          saveState();
+          closeModal();
+          showToast(`Branch "${br.name}" added.`);
+          renderAll();
+        });
+      });
+
+      main.querySelectorAll('button[data-del-branch]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.delBranch;
+          const br = ERP.branches.find(b => b.id === id);
+          ERP.branches = ERP.branches.filter(b => b.id !== id);
+          if (ERP.activeBranchId === id) ERP.activeBranchId = '';
+          logAudit('BRANCH_REMOVED', 'branches', `Removed branch ${br ? br.name : id}`);
+          saveState();
+          showToast('Branch removed.');
+          renderAll();
+        });
+      });
+
+      document.getElementById('exportGstr1Btn').addEventListener('click', () => {
+        const origin = getActiveOriginContext();
+        const fp = getCurrentPeriodMMYYYY();
+        const payload = {
+          company: ERP.company.name,
+          owner: ERP.owner.name,
+          gstin: origin.gstin || '',
+          fp,
+          filing_status: 'UNFILED_LOCAL_PREPARATION',
+          b2b: b2bInvoices.map(i => {
+            const cust = ERP.customers.find(x => x.id === i.customerId);
+            return {
+              ctin: (cust && cust.gstin) || '',
+              inv: [{
+                inum: i.number, idt: i.date, val: Number(i.grandTotal),
+                pos: (cust && cust.stateCode) || '',
+                txval: Number(i.taxableTotal), camt: Number(i.cgstTotal), samt: Number(i.sgstTotal), iamt: Number(i.igstTotal)
+              }]
+            };
+          })
+        };
+        downloadFile(`KBC_GSTR1_${fp}.json`, JSON.stringify(payload, null, 2), 'application/json');
+        logAudit('GST_EXPORT', 'gst_returns', `Exported GSTR-1 JSON (${fp}) — Unfiled local preparation`);
+        saveState();
+        showToast('GSTR-1 JSON exported. Return remains Unfiled until submitted on the official GST portal.');
+      });
+
+      document.getElementById('exportGstr3bBtn').addEventListener('click', () => {
+        const origin = getActiveOriginContext();
+        const fp = getCurrentPeriodMMYYYY();
+        const payload = {
+          company: ERP.company.name,
+          owner: ERP.owner.name,
+          gstin: origin.gstin || '',
+          ret_period: fp,
+          filing_status: 'UNFILED_LOCAL_PREPARATION',
+          sup_details: {
+            osup_det: {
+              txval: m.netRevenue.toNumber(),
+              iamt: m.outIgst.toNumber(),
+              camt: m.outCgst.toNumber(),
+              samt: m.outSgst.toNumber()
+            }
+          },
+          itc_elg: {
+            itc_avl: {
+              iamt: m.inIgst.toNumber(),
+              camt: m.inCgst.toNumber(),
+              samt: m.inSgst.toNumber()
+            }
+          },
+          estimated_net_liability: m.gstLiability.toNumber()
+        };
+        downloadFile(`KBC_GSTR3B_${fp}.json`, JSON.stringify(payload, null, 2), 'application/json');
+        logAudit('GST_EXPORT', 'gst_returns', `Exported GSTR-3B JSON (${fp}) — Unfiled local preparation`);
+        saveState();
+        showToast('GSTR-3B JSON exported for official portal review.');
+      });
+
+      document.getElementById('exportEinvoiceBtn').addEventListener('click', () => {
+        if (!b2bInvoices.length) {
+          showToast('No B2B tax invoices available to export.', 'warning');
+          return;
+        }
+        const origin = getActiveOriginContext();
+        const payload = b2bInvoices.map(i => ({
+          Version: '1.1',
+          Status: 'PENDING_AUTHORIZED_IRP_SUBMISSION',
+          TranDtls: { TaxSch: 'GST', SupTyp: 'B2B' },
+          DocDtls: { Typ: 'INV', No: i.number, Dt: i.date },
+          SellerDtls: { Gstin: origin.gstin || '', LglNm: ERP.company.name, Stcd: origin.stateCode || '' },
+          ValDtls: {
+            AssVal: Number(i.taxableTotal),
+            CgstVal: Number(i.cgstTotal),
+            SgstVal: Number(i.sgstTotal),
+            IgstVal: Number(i.igstTotal),
+            TotInvVal: Number(i.grandTotal)
+          }
+        }));
+        downloadFile(`KBC_NIC_eInvoice_Batch.json`, JSON.stringify(payload, null, 2), 'application/json');
+        logAudit('EINVOICE_EXPORT', 'einvoices', `Exported ${b2bInvoices.length} B2B invoice(s) for manual IRP upload`);
+        saveState();
+        showToast('NIC e-Invoice JSON batch exported. IRN is generated only after authorized IRP submission.');
+      });
+    }
+
+    // ---- PRODUCTS & INVENTORY VIEW ----
+    function renderInventory(main) {
+      main.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h1 class="text-xl font-bold">Products & Warehouse Inventory</h1>
+            <p class="text-xs text-sec mt-0.5">HSN-mapped SKUs, multi-tier pricing (Retail / Wholesale / Distributor), batch tracking & reorder alerts.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="stockAdjBtn" type="button" class="btn-secondary px-3 py-2 rounded-lg text-xs font-semibold">Stock Adjustment</button>
+            <button id="addProdBtn" type="button" class="btn-primary px-3 py-2 rounded-lg text-xs font-semibold">+ Add Product SKU</button>
+          </div>
+        </div>
+
+        <div class="surface rounded-xl overflow-hidden">
+          ${ERP.products.length === 0 ? `
+            <div class="empty-state">
+              <i data-lucide="package" class="w-8 h-8 text-mut mb-2"></i>
+              <div class="text-sm font-semibold">No products added yet.</div>
+              <p class="text-xs text-mut mt-1 max-w-md">Add your coconut oil packs, raw materials (such as milling copra), packaging items, or by-products with your actual HSN codes, GST rates, and pricing.</p>
+              <button id="emptyAddProdBtn" type="button" class="btn-primary px-3.5 py-2 rounded-lg text-xs font-semibold mt-3">+ Add First Product SKU</button>
+            </div>
+          ` : `
+            <div class="overflow-x-auto">
+              <table class="erp-table">
+                <thead>
+                  <tr>
+                    <th>SKU / Product</th><th>Type</th><th>HSN / GST</th><th>Batch & Expiry</th>
+                    <th class="text-right">MRP</th><th class="text-right">Retail</th><th class="text-right">Wholesale</th><th class="text-right">Distributor</th>
+                    <th class="text-right">Stock</th><th class="text-right">Valuation</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${ERP.products.map(p => {
+                    const val = new Decimal(p.stock || 0).mul(p.mfgCost || '0');
+                    const low = Number(p.stock) <= Number(p.reorder);
+                    return `
+                      <tr>
+                        <td><div class="font-semibold text-xs">${escHtml(p.name)}</div><div class="font-mono text-[10px] text-mut">${escHtml(p.sku)} ${p.pack ? `• ${escHtml(p.pack)}` : ''}</div></td>
+                        <td><span class="badge badge-emerald">${escHtml(p.type.replace('_', ' '))}</span></td>
+                        <td class="font-mono text-xs">${escHtml(p.hsn || '-')} <span class="text-mut">(${escHtml(p.gstRate)}%)</span></td>
+                        <td class="text-xs">${escHtml(p.batch || '-')}<div class="text-[10px] text-mut">${p.expiry ? `Exp: ${escHtml(p.expiry)}` : 'No expiry'}</div></td>
+                        <td class="text-right tabular-nums">${fmtINR(p.mrp)}</td>
+                        <td class="text-right tabular-nums">${fmtINR(p.retail)}</td>
+                        <td class="text-right tabular-nums">${fmtINR(p.wholesale)}</td>
+                        <td class="text-right tabular-nums">${fmtINR(p.distributor)}</td>
+                        <td class="text-right"><span class="badge ${low ? 'badge-danger' : 'badge-success'}">${p.stock}</span></td>
+                        <td class="text-right tabular-nums font-semibold">${fmtINR(val)}</td>
+                      </tr>
+                    `;
+                  }).join('')}
+                </tbody>
+              </table>
+            </div>
+          `}
+        </div>
+      `;
+
+      const openAddProd = () => {
+        openModal('Add New Product SKU', `
+          <form id="newProdForm" class="space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div><label class="text-xs text-sec block mb-1">SKU Code *</label><input id="npSku" required placeholder="Unique SKU code" class="input-field text-xs uppercase font-mono" /></div>
+              <div><label class="text-xs text-sec block mb-1">Product Category *</label>
+                <select id="npType" class="input-field text-xs">
+                  <option value="finished_good">Finished Good</option>
+                  <option value="bulk_oil">Bulk Oil</option>
+                  <option value="raw_material">Raw Material</option>
+                  <option value="by_product">By-Product</option>
+                  <option value="packaging">Packaging Material</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div><label class="text-xs text-sec block mb-1">Product Name *</label><input id="npName" required placeholder="Product name" class="input-field text-xs" /></div>
+              <div><label class="text-xs text-sec block mb-1">Pack Size / Unit</label><input id="npPack" placeholder="e.g., 500 ml, 1 L, 1 Kg" class="input-field text-xs" /></div>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+              <div><label class="text-xs text-sec block mb-1">HSN / SAC Code</label><input id="npHsn" placeholder="HSN code" class="input-field text-xs font-mono" /></div>
+              <div><label class="text-xs text-sec block mb-1">GST Rate (%)</label>
+                <select id="npGst" class="input-field text-xs">
+                  <option value="0">0%</option><option value="5" selected>5%</option><option value="12">12%</option><option value="18">18%</option><option value="28">28%</option>
+                </select>
+              </div>
+              <div><label class="text-xs text-sec block mb-1">Opening Stock</label><input id="npStock" type="number" min="0" value="0" required class="input-field text-xs" /></div>
+              <div><label class="text-xs text-sec block mb-1">Reorder Level</label><input id="npReorder" type="number" min="0" value="0" required class="input-field text-xs" /></div>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+              <div><label class="text-xs text-sec block mb-1">Cost (₹) *</label><input id="npCost" type="number" step="0.01" min="0" required placeholder="0.00" class="input-field text-xs" /></div>
+              <div><label class="text-xs text-sec block mb-1">MRP (₹)</label><input id="npMrp" type="number" step="0.01" min="0" placeholder="0.00" class="input-field text-xs" /></div>
+              <div><label class="text-xs text-sec block mb-1">Retail (₹) *</label><input id="npRet" type="number" step="0.01" min="0" required placeholder="0.00" class="input-field text-xs" /></div>
+              <div><label class="text-xs text-sec block mb-1">Wholesale (₹)</label><input id="npWhl" type="number" step="0.01" min="0" placeholder="0.00" class="input-field text-xs" /></div>
+              <div><label class="text-xs text-sec block mb-1">Distributor (₹)</label><input id="npDist" type="number" step="0.01" min="0" placeholder="0.00" class="input-field text-xs" /></div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div><label class="text-xs text-sec block mb-1">Batch Number</label><input id="npBatch" placeholder="Optional batch code" class="input-field text-xs font-mono" /></div>
+              <div><label class="text-xs text-sec block mb-1">Expiry Date</label><input id="npExpiry" type="date" class="input-field text-xs" /></div>
+            </div>
+            <div class="flex justify-end pt-2"><button type="submit" class="btn-primary px-4 py-2 rounded-lg text-xs font-semibold">Save SKU</button></div>
+          </form>
+        `, 'max-w-2xl');
+
+        document.getElementById('newProdForm').addEventListener('submit', e => {
+          e.preventDefault();
+          const sku = document.getElementById('npSku').value.trim().toUpperCase();
+          if (ERP.products.some(x => x.sku === sku)) { showToast('Duplicate SKU code rejected.', 'error'); return; }
+          const cost = new Decimal(document.getElementById('npCost').value || '0').toFixed(2);
+          const ret = new Decimal(document.getElementById('npRet').value || '0').toFixed(2);
+          const mrp = new Decimal(document.getElementById('npMrp').value || ret).toFixed(2);
+          const whl = new Decimal(document.getElementById('npWhl').value || ret).toFixed(2);
+          const dist = new Decimal(document.getElementById('npDist').value || whl).toFixed(2);
+          ERP.products.push({
+            id: `p-${Date.now()}`,
+            sku,
+            name: document.getElementById('npName').value.trim(),
+            type: document.getElementById('npType').value,
+            pack: document.getElementById('npPack').value.trim(),
+            hsn: document.getElementById('npHsn').value.trim(),
+            gstRate: document.getElementById('npGst').value,
+            mrp, mfgCost: cost, retail: ret, wholesale: whl, distributor: dist,
+            stock: Math.max(0, Number(document.getElementById('npStock').value) || 0),
+            reorder: Math.max(0, Number(document.getElementById('npReorder').value) || 0),
+            batch: document.getElementById('npBatch').value.trim(),
+            expiry: document.getElementById('npExpiry').value
+          });
+          logAudit('PRODUCT_CREATED', 'products', `Added SKU ${sku}`);
+          saveState();
+          closeModal();
+          showToast(`Product SKU ${sku} created.`);
+          renderAll();
+        });
+      };
+
+      document.getElementById('addProdBtn').addEventListener('click', openAddProd);
+      const emptyBtn = document.getElementById('emptyAddProdBtn');
+      if (emptyBtn) emptyBtn.addEventListener('click', openAddProd);
+
+      document.getElementById('stockAdjBtn').addEventListener('click', () => {
+        if (!ERP.products.length) { showToast('Add at least one product first to adjust stock.', 'warning'); return; }
+        openModal('Transaction-Safe Stock Adjustment', `
+          <form id="adjForm" class="space-y-3">
+            <div>
+              <label class="text-xs font-medium text-sec block mb-1">Product</label>
+              <select id="adjProd" class="input-field text-xs">${ERP.products.map(p => `<option value="${escHtml(p.id)}">${escHtml(p.name)} (Current: ${p.stock})</option>`).join('')}</select>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="text-xs font-medium text-sec block mb-1">Direction</label>
+                <select id="adjDir" class="input-field text-xs"><option value="in">Stock In (+)</option><option value="out">Damage / Write-off (-)</option></select>
+              </div>
+              <div>
+                <label class="text-xs font-medium text-sec block mb-1">Quantity</label>
+                <input id="adjQty" type="number" min="1" required placeholder="Quantity" class="input-field text-xs" />
+              </div>
+            </div>
+            <div>
+              <label class="text-xs font-medium text-sec block mb-1">Audit Reason</label>
+              <input id="adjReason" type="text" required placeholder="Reason for stock adjustment" class="input-field text-xs" />
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+              <button type="submit" class="btn-primary px-4 py-2 rounded-lg text-xs font-semibold">Confirm Adjustment</button>
+            </div>
+          </form>
+        `, 'max-w-md');
+
+        document.getElementById('adjForm').addEventListener('submit', e => {
+          e.preventDefault();
+          const p = ERP.products.find(x => x.id === document.getElementById('adjProd').value);
+          const dir = document.getElementById('adjDir').value;
+          const qty = Number(document.getElementById('adjQty').value);
+          if (qty <= 0) { showToast('Quantity must be greater than 0.', 'error'); return; }
+          if (dir === 'out' && qty > p.stock) { showToast('Cannot deduct below zero stock.', 'error'); return; }
+          p.stock = dir === 'in' ? Number(p.stock) + qty : Number(p.stock) - qty;
+          logAudit('STOCK_ADJUST', 'stock_ledger', `${dir === 'in' ? '+' : '-'}${qty} ${p.sku}: ${document.getElementById('adjReason').value.trim()}`);
+          saveState();
+          closeModal();
+          showToast(`Stock updated for ${p.name}. New balance: ${p.stock}`);
+          renderAll();
+        });
+      });
+    }
+
+    // ---- MANUFACTURING ERP VIEW ----
+    function renderManufacturing(main) {
+      main.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h1 class="text-xl font-bold">Manufacturing ERP — Oil Mill & Bottling</h1>
+            <p class="text-xs text-sec mt-0.5">Stage-gated production: Raw Materials → Processing → Quality Check → Packaging → Finished Goods → Warehouse.</p>
+          </div>
+          <button id="newBatchBtn" type="button" class="btn-primary px-3.5 py-2 rounded-lg text-xs font-semibold">+ Start Production Batch</button>
+        </div>
+
+        ${ERP.productionBatches.length === 0 ? `
+          <div class="surface rounded-xl empty-state">
+            <i data-lucide="factory" class="w-8 h-8 text-mut mb-2"></i>
+            <div class="text-sm font-semibold">No production batches recorded yet.</div>
+            <p class="text-xs text-mut mt-1 max-w-md">Add finished goods (and optional raw materials / by-products) in Products & Inventory, then start a production batch to track yield, wastage, and batch costing.</p>
+            <button id="emptyNewBatchBtn" type="button" class="btn-primary px-3.5 py-2 rounded-lg text-xs font-semibold mt-3">+ Start First Batch</button>
+          </div>
+        ` : `
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            ${ERP.productionBatches.map(b => {
+              const p = ERP.products.find(x => x.id === b.productId);
+              const totalCost = new Decimal(b.rawCost || '0').add(b.packCost || '0').add(b.labourCost || '0').add(b.elecCost || '0');
+              const unitCost = b.oilOutputQty > 0 ? totalCost.div(b.oilOutputQty) : new Decimal('0');
+              const stageIdx = PRODUCTION_STAGES.indexOf(b.stage);
+              const isDone = b.stage === 'warehouse';
+              return `
+                <div class="surface rounded-xl p-4 space-y-3">
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <div class="font-mono text-xs font-bold">${escHtml(b.batchNo)}</div>
+                      <div class="text-sm font-semibold mt-0.5">${escHtml((p && p.name) || b.productName || 'Finished Good')}</div>
+                      <div class="text-[11px] text-sec">Started: ${escHtml(b.date)} • Raw Input: ${b.rawInputQty} units</div>
+                    </div>
+                    <span class="badge ${isDone ? 'badge-success' : 'badge-gold'}">${escHtml(b.stage.replace('_', ' '))}</span>
+                  </div>
+                  <div class="grid grid-cols-3 gap-2 text-center">
+                    <div class="subtle-bg p-2 rounded-lg"><div class="text-[10px] text-mut">Output Qty</div><div class="text-xs font-bold">${b.oilOutputQty}</div></div>
+                    <div class="subtle-bg p-2 rounded-lg"><div class="text-[10px] text-mut">By-Product</div><div class="text-xs font-bold">${b.byproductQty}</div></div>
+                    <div class="subtle-bg p-2 rounded-lg"><div class="text-[10px] text-mut">Unit Batch Cost</div><div class="text-xs font-bold tabular-nums">${fmtINR(unitCost)}</div></div>
+                  </div>
+                  <div class="flex flex-wrap gap-1">
+                    ${PRODUCTION_STAGES.map((st, idx) => `
+                      <span class="text-[10px] px-2 py-0.5 rounded ${idx <= stageIdx ? 'bg-[#0B4F3A] text-white' : 'subtle-bg text-mut'}">${escHtml(st.replace('_', ' '))}</span>
+                    `).join('')}
+                  </div>
+                  <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-theme text-xs">
+                    <span>Total Cost: <strong class="tabular-nums">${fmtINR(totalCost)}</strong> (Wastage: ${b.wastageQty})</span>
+                    ${!isDone ? `<button type="button" data-adv-batch="${escHtml(b.id)}" class="btn-primary px-3 py-1.5 rounded text-xs font-semibold">Advance Stage →</button>` : '<span class="text-[11px] text-sec">Stock Confirmed in Warehouse</span>'}
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `}
+      `;
+
+      document.getElementById('newBatchBtn').addEventListener('click', openNewBatchModal);
+      const emptyBatchBtn = document.getElementById('emptyNewBatchBtn');
+      if (emptyBatchBtn) emptyBatchBtn.addEventListener('click', openNewBatchModal);
+
+      main.querySelectorAll('button[data-adv-batch]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const b = ERP.productionBatches.find(x => x.id === btn.dataset.advBatch);
+          if (!b) return;
+          const idx = PRODUCTION_STAGES.indexOf(b.stage);
+          if (idx < PRODUCTION_STAGES.length - 1) {
+            const nextStage = PRODUCTION_STAGES[idx + 1];
+            if (nextStage === 'warehouse' && !b.stockPosted) {
+              const rawProd = b.rawProductId ? ERP.products.find(x => x.id === b.rawProductId) : null;
+              const fg = ERP.products.find(x => x.id === b.productId);
+              const bp = b.byproductId ? ERP.products.find(x => x.id === b.byproductId) : null;
+              if (rawProd && Number(rawProd.stock) < Number(b.rawInputQty)) {
+                showToast(`Insufficient raw material stock for ${rawProd.name} (Available: ${rawProd.stock}).`, 'error');
+                return;
+              }
+              if (rawProd) rawProd.stock = Number(rawProd.stock) - Number(b.rawInputQty);
+              if (fg) fg.stock = Number(fg.stock) + Number(b.oilOutputQty);
+              if (bp && Number(b.byproductQty) > 0) bp.stock = Number(bp.stock) + Number(b.byproductQty);
+              b.stockPosted = true;
+              b.stage = nextStage;
+              logAudit('BATCH_WAREHOUSED', 'production_orders', `Confirmed ${b.batchNo}: +${b.oilOutputQty} ${(fg && fg.sku) || 'output'}`);
+              saveState();
+              showToast(`Batch ${b.batchNo} warehoused! Finished goods stock updated.`);
+            } else {
+              b.stage = nextStage;
+              logAudit('BATCH_STAGE', 'production_orders', `Moved ${b.batchNo} to ${b.stage}`);
+              saveState();
+              showToast(`Batch ${b.batchNo} moved to ${b.stage.replace('_', ' ')}.`);
+            }
+            renderAll();
+          }
+        });
+      });
+    }
+
+    function openNewBatchModal() {
+      const finishedGoods = ERP.products.filter(p => p.type === 'finished_good' || p.type === 'bulk_oil');
+      if (!finishedGoods.length) {
+        showToast('Add at least one Finished Good or Bulk Oil product in Products & Inventory first.', 'warning');
+        ERP.activeView = 'inventory';
+        renderAll();
+        return;
+      }
+      const rawMaterials = ERP.products.filter(p => p.type === 'raw_material');
+      const byProducts = ERP.products.filter(p => p.type === 'by_product');
+
+      openModal('Start Production Batch', `
+        <form id="batchForm" class="space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="text-xs text-sec block mb-1">Finished Good SKU *</label>
+              <select id="bfProd" class="input-field text-xs">${finishedGoods.map(p => `<option value="${escHtml(p.id)}">${escHtml(p.name)}</option>`).join('')}</select>
+            </div>
+            <div>
+              <label class="text-xs text-sec block mb-1">Raw Material SKU (Optional)</label>
+              <select id="bfRawProd" class="input-field text-xs">
+                <option value="">-- None / Manual Cost --</option>
+                ${rawMaterials.map(p => `<option value="${escHtml(p.id)}">${escHtml(p.name)} (Stk: ${p.stock})</option>`).join('')}
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <div><label class="text-xs text-sec block mb-1">Raw Input Qty *</label><input id="bfRawQty" type="number" min="0" step="1" required placeholder="0" class="input-field text-xs" /></div>
+            <div><label class="text-xs text-sec block mb-1">Expected Output *</label><input id="bfOut" type="number" min="1" step="1" required placeholder="0" class="input-field text-xs" /></div>
+            <div><label class="text-xs text-sec block mb-1">Wastage Qty</label><input id="bfWaste" type="number" min="0" value="0" class="input-field text-xs" /></div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="text-xs text-sec block mb-1">By-Product SKU (Optional)</label>
+              <select id="bfBpProd" class="input-field text-xs">
+                <option value="">-- None --</option>
+                ${byProducts.map(p => `<option value="${escHtml(p.id)}">${escHtml(p.name)}</option>`).join('')}
+              </select>
+            </div>
+            <div><label class="text-xs text-sec block mb-1">By-Product Qty</label><input id="bfBpQty" type="number" min="0" value="0" class="input-field text-xs" /></div>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <div><label class="text-xs text-sec block mb-1">Raw Cost (₹)</label><input id="bfRawCost" type="number" step="0.01" min="0" value="0" class="input-field text-xs" /></div>
+            <div><label class="text-xs text-sec block mb-1">Packaging (₹)</label><input id="bfPackCost" type="number" step="0.01" min="0" value="0" class="input-field text-xs" /></div>
+            <div><label class="text-xs text-sec block mb-1">Labour (₹)</label><input id="bfLab" type="number" step="0.01" min="0" value="0" class="input-field text-xs" /></div>
+            <div><label class="text-xs text-sec block mb-1">Electricity (₹)</label><input id="bfElec" type="number" step="0.01" min="0" value="0" class="input-field text-xs" /></div>
+          </div>
+          <div class="flex justify-end pt-2"><button type="submit" class="btn-primary px-4 py-2 rounded-lg text-xs font-semibold">Create Batch</button></div>
+        </form>
+      `, 'max-w-xl');
+
+      document.getElementById('batchForm').addEventListener('submit', e => {
+        e.preventDefault();
+        ERP.batchSeq += 1;
+        const today = todayISO();
+        const yymmdd = today.replace(/-/g, '').slice(2);
+        const batchNo = `KBC-MFG-${yymmdd}-${String(ERP.batchSeq).padStart(3, '0')}`;
+        const prodId = document.getElementById('bfProd').value;
+        const prod = ERP.products.find(x => x.id === prodId);
+        ERP.productionBatches.unshift({
+          id: `mfg-${Date.now()}`,
+          batchNo,
+          date: today,
+          productId: prodId,
+          productName: prod ? prod.name : '',
+          rawProductId: document.getElementById('bfRawProd').value,
+          byproductId: document.getElementById('bfBpProd').value,
+          stage: 'raw_materials',
+          rawInputQty: Number(document.getElementById('bfRawQty').value) || 0,
+          oilOutputQty: Number(document.getElementById('bfOut').value) || 0,
+          byproductQty: Number(document.getElementById('bfBpQty').value) || 0,
+          wastageQty: Number(document.getElementById('bfWaste').value) || 0,
+          rawCost: new Decimal(document.getElementById('bfRawCost').value || '0').toFixed(2),
+          packCost: new Decimal(document.getElementById('bfPackCost').value || '0').toFixed(2),
+          labourCost: new Decimal(document.getElementById('bfLab').value || '0').toFixed(2),
+          elecCost: new Decimal(document.getElementById('bfElec').value || '0').toFixed(2),
+          stockPosted: false
+        });
+        logAudit('BATCH_CREATED', 'production_orders', `Created batch ${batchNo}`);
+        saveState();
+        closeModal();
+        showToast(`Batch ${batchNo} created in Raw Materials stage.`);
+        renderAll();
+      });
+    }
+
+    // ---- CRM & SUPPLIERS VIEW ----
+    function renderParties(main) {
+      main.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h1 class="text-xl font-bold">CRM & Supplier Procurement</h1>
+            <p class="text-xs text-sec mt-0.5">Customers with live receivables, suppliers, and purchase tax bills with ITC tracking.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="addCustBtn" type="button" class="btn-primary px-3 py-2 rounded-lg text-xs font-semibold">+ Add Customer</button>
+            <button id="addSupBtn" type="button" class="btn-secondary px-3 py-2 rounded-lg text-xs font-semibold">+ Add Supplier</button>
+            <button id="addPurchaseBtn" type="button" class="btn-secondary px-3 py-2 rounded-lg text-xs font-semibold">+ Record Purchase Bill</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <!-- Customers -->
+          <div class="surface rounded-xl overflow-hidden">
+            <div class="px-4 py-3 border-b border-theme font-semibold text-sm flex justify-between items-center">
+              <span>Customers (${ERP.customers.length})</span>
+            </div>
+            ${ERP.customers.length === 0 ? `
+              <div class="empty-state py-10">
+                <i data-lucide="users" class="w-7 h-7 text-mut mb-2"></i>
+                <div class="text-xs font-semibold">No customers registered yet.</div>
+                <p class="text-[11px] text-mut mt-1">Register retail, wholesale, or distributor accounts with optional GSTIN.</p>
+              </div>
+            ` : `
+              <div class="overflow-x-auto">
+                <table class="erp-table">
+                  <thead><tr><th>Customer</th><th>Category</th><th>State / GSTIN</th><th class="text-right">Outstanding</th></tr></thead>
+                  <tbody>
+                    ${ERP.customers.map(c => {
+                      const out = ERP.invoices
+                        .filter(i => i.customerId === c.id && i.docType !== 'proforma' && i.docType !== 'delivery_challan' && i.docType !== 'credit_note')
+                        .reduce((acc, i) => acc.add(new Decimal(i.grandTotal).sub(i.amountPaid || '0')), new Decimal('0'));
+                      return `<tr>
+                        <td class="text-xs font-semibold">${escHtml(c.name)}<div class="text-[10px] text-mut">${escHtml(c.code)} • Tier: ${escHtml(c.priceTier)} ${c.phone ? `• ${escHtml(c.phone)}` : ''}</div></td>
+                        <td><span class="badge badge-emerald">${escHtml(c.category)}</span></td>
+                        <td class="text-xs font-mono">${escHtml(c.stateName || 'Not Set')} ${c.stateCode ? `(${escHtml(c.stateCode)})` : ''}<div class="text-[10px] text-mut">${escHtml(c.gstin || 'Unregistered')}</div></td>
+                        <td class="text-right tabular-nums font-semibold">${fmtINR(out)}</td>
+                      </tr>`;
+                    }).join('')}
+                  </tbody>
+                </table>
+              </div>
+            `}
+          </div>
+
+          <!-- Suppliers & Purchase Bills -->
+          <div class="surface rounded-xl overflow-hidden">
+            <div class="px-4 py-3 border-b border-theme font-semibold text-sm flex justify-between items-center">
+              <span>Suppliers (${ERP.suppliers.length}) & Purchase Register (${ERP.purchaseBills.length})</span>
+            </div>
+            ${ERP.suppliers.length === 0 && ERP.purchaseBills.length === 0 ? `
+              <div class="empty-state py-10">
+                <i data-lucide="truck" class="w-7 h-7 text-mut mb-2"></i>
+                <div class="text-xs font-semibold">No suppliers or purchase bills recorded yet.</div>
+                <p class="text-[11px] text-mut mt-1">Add raw material or packaging suppliers and record purchase bills to track Input Tax Credit (ITC) and Accounts Payable.</p>
+              </div>
+            ` : `
+              ${ERP.suppliers.length > 0 ? `
+                <div class="px-4 py-2 subtle-bg border-b border-theme text-[11px] font-semibold text-sec">Registered Suppliers</div>
+                <div class="overflow-x-auto">
+                  <table class="erp-table">
+                    <thead><tr><th>Supplier</th><th>State / GSTIN</th><th>Phone</th></tr></thead>
+                    <tbody>
+                      ${ERP.suppliers.map(s => `
+                        <tr>
+                          <td class="text-xs font-semibold">${escHtml(s.name)}<div class="text-[10px] text-mut">${escHtml(s.code)}</div></td>
+                          <td class="text-xs font-mono">${escHtml(s.stateName || '-')} ${s.stateCode ? `(${escHtml(s.stateCode)})` : ''}<div class="text-[10px] text-mut">${escHtml(s.gstin || 'Unregistered')}</div></td>
+                          <td class="text-xs">${escHtml(s.phone || '-')}</td>
+                        </tr>
+                      `).join('')}
+                    </tbody>
+                  </table>
+                </div>
+              ` : ''}
+              ${ERP.purchaseBills.length > 0 ? `
+                <div class="px-4 py-2 subtle-bg border-y border-theme text-[11px] font-semibold text-sec">Purchase Tax Register</div>
+                <div class="overflow-x-auto">
+                  <table class="erp-table">
+                    <thead><tr><th>Bill # / Supplier</th><th>Description</th><th class="text-right">ITC GST</th><th class="text-right">Payable</th><th></th></tr></thead>
+                    <tbody>
+                      ${ERP.purchaseBills.map(pb => {
+                        const s = ERP.suppliers.find(x => x.id === pb.supplierId);
+                        const gst = new Decimal(pb.cgst || '0').add(pb.sgst || '0').add(pb.igst || '0');
+                        const due = new Decimal(pb.grandTotal || '0').sub(pb.amountPaid || '0');
+                        return `<tr>
+                          <td class="text-xs font-semibold font-mono">${escHtml(pb.billNo)}<div class="text-[10px] text-mut font-sans">${escHtml((s && s.name) || 'Supplier')} • ${escHtml(pb.date)}</div></td>
+                          <td class="text-xs">${escHtml(pb.desc || '-')}</td>
+                          <td class="text-right tabular-nums text-xs">${fmtINR(gst)}</td>
+                          <td class="text-right tabular-nums font-semibold">${fmtINR(due)}</td>
+                          <td class="text-right">${due.scaled > 0n ? `<button type="button" data-pay-pb="${escHtml(pb.id)}" class="btn-primary px-2 py-1 rounded text-[11px]">Pay</button>` : '<span class="badge badge-success">Paid</span>'}</td>
+                        </tr>`;
+                      }).join('')}
+                    </tbody>
+                  </table>
+                </div>
+              ` : ''}
+            `}
+          </div>
+        </div>
+      `;
+
+      document.getElementById('addCustBtn').addEventListener('click', () => {
+        openModal('Add Customer Profile', `
+          <form id="custForm" class="space-y-3">
+            <div><label class="text-xs text-sec block mb-1">Legal / Trade Name *</label><input id="cfName" required placeholder="Customer or business name" class="input-field text-xs" /></div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div><label class="text-xs text-sec block mb-1">Category</label>
+                <select id="cfCat" class="input-field text-xs"><option value="retailer">Retailer</option><option value="wholesaler">Wholesaler</option><option value="distributor">Distributor</option></select>
+              </div>
+              <div><label class="text-xs text-sec block mb-1">State *</label>
+                <select id="cfState" required class="input-field text-xs">${stateOptionsHtml(ERP.company.stateCode)}</select>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div><label class="text-xs text-sec block mb-1">GSTIN (Optional for B2C)</label><input id="cfGstin" maxlength="15" placeholder="15-character GSTIN" class="input-field text-xs font-mono uppercase" /></div>
+              <div><label class="text-xs text-sec block mb-1">Phone (Optional)</label><input id="cfPhone" placeholder="Contact number" class="input-field text-xs" /></div>
+            </div>
+            <div class="flex justify-end pt-2"><button type="submit" class="btn-primary px-4 py-2 rounded-lg text-xs font-semibold">Save Customer</button></div>
+          </form>
+        `, 'max-w-md');
+
+        document.getElementById('custForm').addEventListener('submit', e => {
+          e.preventDefault();
+          const gstin = document.getElementById('cfGstin').value.trim().toUpperCase();
+          if (!validateGstinFormat(gstin).valid) { showToast('Invalid Customer GSTIN format (must be 15 characters).', 'error'); return; }
+          const stVal = document.getElementById('cfState').value;
+          const [sc, sn] = stVal ? stVal.split('|') : ['', ''];
+          const cat = document.getElementById('cfCat').value;
+          const name = document.getElementById('cfName').value.trim();
+          ERP.customers.push({
+            id: `c-${Date.now()}`,
+            code: `CUST-${String(ERP.customers.length + 1).padStart(3, '0')}`,
+            name,
+            category: cat,
+            gstin,
+            stateCode: sc,
+            stateName: sn,
+            priceTier: cat === 'distributor' ? 'distributor' : cat === 'wholesaler' ? 'wholesale' : 'retail',
+            phone: document.getElementById('cfPhone').value.trim()
+          });
+          logAudit('CUSTOMER_CREATED', 'customers', `Added customer ${name}`);
+          saveState();
+          closeModal();
+          showToast(`Customer "${name}" registered.`);
+          renderAll();
+        });
+      });
+
+      document.getElementById('addSupBtn').addEventListener('click', () => {
+        openModal('Add Supplier Profile', `
+          <form id="supForm" class="space-y-3">
+            <div><label class="text-xs text-sec block mb-1">Supplier Legal / Trade Name *</label><input id="sfName" required placeholder="Supplier name" class="input-field text-xs" /></div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div><label class="text-xs text-sec block mb-1">State *</label><select id="sfState" required class="input-field text-xs">${stateOptionsHtml(ERP.company.stateCode)}</select></div>
+              <div><label class="text-xs text-sec block mb-1">Phone (Optional)</label><input id="sfPhone" placeholder="Contact number" class="input-field text-xs" /></div>
+            </div>
+            <div><label class="text-xs text-sec block mb-1">Supplier GSTIN (Optional)</label><input id="sfGstin" maxlength="15" placeholder="15-character GSTIN" class="input-field text-xs font-mono uppercase" /></div>
+            <div class="flex justify-end pt-2"><button type="submit" class="btn-primary px-4 py-2 rounded-lg text-xs font-semibold">Save Supplier</button></div>
+          </form>
+        `, 'max-w-md');
+
+        document.getElementById('supForm').addEventListener('submit', e => {
+          e.preventDefault();
+          const gstin = document.getElementById('sfGstin').value.trim().toUpperCase();
+          if (!validateGstinFormat(gstin).valid) { showToast('Invalid Supplier GSTIN format (must be 15 characters).', 'error'); return; }
+          const stVal = document.getElementById('sfState').value;
+          const [sc, sn] = stVal ? stVal.split('|') : ['', ''];
+          const name = document.getElementById('sfName').value.trim();
+          ERP.suppliers.push({
+            id: `s-${Date.now()}`,
+            code: `SUP-${String(ERP.suppliers.length + 1).padStart(3, '0')}`,
+            name,
+            gstin,
+            stateCode: sc,
+            stateName: sn,
+            phone: document.getElementById('sfPhone').value.trim()
+          });
+          logAudit('SUPPLIER_CREATED', 'suppliers', `Added supplier ${name}`);
+          saveState();
+          closeModal();
+          showToast(`Supplier "${name}" registered.`);
+          renderAll();
+        });
+      });
+
+      document.getElementById('addPurchaseBtn').addEventListener('click', openPurchaseModal);
+      main.querySelectorAll('button[data-pay-pb]').forEach(btn => {
+        btn.addEventListener('click', () => openSupplierPayModal(btn.dataset.payPb));
+      });
+    }
+
+    function openPurchaseModal() {
+      if (!ERP.suppliers.length) {
+        showToast('Register at least one supplier before recording a purchase bill.', 'warning');
+        ERP.activeView = 'parties';
+        renderAll();
+        return;
+      }
+      openModal('Record Supplier Purchase Bill', `
+        <form id="pbForm" class="space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="text-xs text-sec block mb-1">Supplier *</label>
+              <select id="pbSup" class="input-field text-xs">${ERP.suppliers.map(s => `<option value="${escHtml(s.id)}">${escHtml(s.name)}</option>`).join('')}</select>
+            </div>
+            <div><label class="text-xs text-sec block mb-1">Supplier Bill Number *</label><input id="pbNo" required placeholder="Supplier invoice / bill no." class="input-field text-xs font-mono" /></div>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <div><label class="text-xs text-sec block mb-1">Bill Date</label><input id="pbDate" type="date" value="${todayISO()}" class="input-field text-xs" /></div>
+            <div><label class="text-xs text-sec block mb-1">Taxable Amount (₹) *</label><input id="pbTaxable" type="number" step="0.01" min="0.01" required placeholder="0.00" class="input-field text-xs" /></div>
+            <div><label class="text-xs text-sec block mb-1">GST Rate (%)</label>
+              <select id="pbGstRate" class="input-field text-xs"><option value="0">0%</option><option value="5">5%</option><option value="12">12%</option><option value="18">18%</option><option value="28">28%</option></select>
+            </div>
+          </div>
+          <div><label class="text-xs text-sec block mb-1">Item / Description *</label><input id="pbDesc" required placeholder="Raw materials, packaging, or goods purchased" class="input-field text-xs" /></div>
+          <label class="flex items-center gap-2 text-xs text-sec">
+            <input id="pbItc" type="checkbox" checked /> Eligible for Input Tax Credit (ITC)
+          </label>
+          <div class="flex justify-end pt-2"><button type="submit" class="btn-primary px-4 py-2 rounded-lg text-xs font-semibold">Post Purchase Bill</button></div>
+        </form>
+      `, 'max-w-lg');
+
+      document.getElementById('pbForm').addEventListener('submit', e => {
+        e.preventDefault();
+        try {
+          const sup = ERP.suppliers.find(s => s.id === document.getElementById('pbSup').value);
+          const origin = getActiveOriginContext();
+          const isInterstate = Boolean(origin.stateCode && sup.stateCode && sup.stateCode !== origin.stateCode);
+          const taxable = new Decimal(document.getElementById('pbTaxable').value);
+          const rate = document.getElementById('pbGstRate').value;
+          const calc = calculateGstLine({ quantity: '1', unitPrice: taxable.toFixed(2), gstRatePercent: rate, isInterstate });
+          const pbDate = document.getElementById('pbDate').value || todayISO();
+          const billNo = document.getElementById('pbNo').value.trim();
+          const itcEligible = document.getElementById('pbItc').checked;
+
+          ERP.purchaseBills.unshift({
+            id: `pb-${Date.now()}`,
+            supplierId: sup.id,
+            billNo,
+            date: pbDate,
+            taxable: calc.taxableValue,
+            cgst: calc.cgstAmount,
+            sgst: calc.sgstAmount,
+            igst: calc.igstAmount,
+            grandTotal: calc.lineTotal,
+            amountPaid: '0.00',
+            itcEligible,
+            desc: document.getElementById('pbDesc').value.trim()
+          });
+
+          const glLines = [
+            { account: '5001 Purchases & Raw Materials', debit: calc.taxableValue, credit: '0.00' },
+            { account: '2001 Accounts Payable', debit: '0.00', credit: calc.lineTotal }
+          ];
+          if (new Decimal(calc.cgstAmount).scaled > 0n) glLines.push({ account: '1201 Input CGST Receivable', debit: calc.cgstAmount, credit: '0.00' });
+          if (new Decimal(calc.sgstAmount).scaled > 0n) glLines.push({ account: '1202 Input SGST Receivable', debit: calc.sgstAmount, credit: '0.00' });
+          if (new Decimal(calc.igstAmount).scaled > 0n) glLines.push({ account: '1203 Input IGST Receivable', debit: calc.igstAmount, credit: '0.00' });
+          postBalancedJournal({ type: 'purchase', date: pbDate, narration: `Purchase Bill ${billNo} — ${sup.name}`, lines: glLines });
+
+          logAudit('PURCHASE_POSTED', 'purchase_bills', `Posted purchase bill ${billNo} (${fmtINR(calc.lineTotal)}) from ${sup.name}`);
+          saveState();
+          closeModal();
+          showToast(`Purchase bill ${billNo} posted to General Ledger.`);
+          renderAll();
+        } catch (err) {
+          showToast(err.message, 'error');
+        }
+      });
+    }
+
+    function openSupplierPayModal(pbId) {
+      const pb = ERP.purchaseBills.find(x => x.id === pbId);
+      if (!pb) return;
+      const due = new Decimal(pb.grandTotal).sub(pb.amountPaid || '0');
+      openModal(`Pay Supplier Bill — ${pb.billNo}`, `
+        <form id="supPayForm" class="space-y-3">
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="text-xs text-sec block mb-1">Amount Paid (₹)</label><input id="spAmt" type="number" step="0.01" min="0.01" value="${due.toFixed(2)}" required class="input-field text-xs" /></div>
+            <div><label class="text-xs text-sec block mb-1">Payment Mode</label>
+              <select id="spMode" class="input-field text-xs"><option value="bank">Bank Transfer / UPI</option><option value="cash">Cash</option></select>
+            </div>
+          </div>
+          <div><label class="text-xs text-sec block mb-1">Payment Reference / UTR</label><input id="spRef" required placeholder="Bank UTR or receipt ref" class="input-field text-xs font-mono" /></div>
+          <div class="flex justify-end pt-2"><button type="submit" class="btn-primary px-4 py-2 rounded-lg text-xs font-semibold">Post Supplier Payment</button></div>
+        </form>
+      `, 'max-w-md');
+
+      document.getElementById('supPayForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const amt = new Decimal(document.getElementById('spAmt').value);
+        if (amt.scaled <= 0n || amt.scaled > due.scaled) { showToast(`Payment must be between ₹0.01 and ${fmtINR(due)}.`, 'error'); return; }
+        const mode = document.getElementById('spMode').value;
+        pb.amountPaid = new Decimal(pb.amountPaid || '0').add(amt).toFixed(2);
+        const acc = mode === 'cash' ? '1001 Cash in Hand' : '1002 Bank Account - Primary';
+        postBalancedJournal({
+          type: 'payment',
+          date: todayISO(),
+          narration: `Supplier Payment (${document.getElementById('spRef').value.trim()}) — ${pb.billNo}`,
+          lines: [
+            { account: '2001 Accounts Payable', debit: amt.toFixed(2), credit: '0.00' },
+            { account: acc, debit: '0.00', credit: amt.toFixed(2) }
+          ]
+        });
+        logAudit('SUPPLIER_PAYMENT', 'payments', `Paid ${fmtINR(amt)} toward ${pb.billNo}`);
+        saveState();
+        closeModal();
+        showToast(`Supplier payment ${fmtINR(amt)} posted.`);
+        renderAll();
+      });
+    }
+
+    // ---- ACCOUNTING & PAYMENTS VIEW ----
+    function renderAccounting(main) {
+      const m = computeMetrics();
+      const tbMap = {};
+      let totDr = new Decimal('0'), totCr = new Decimal('0');
+      ERP.journals.forEach(j => {
+        j.lines.forEach(l => {
+          if (!tbMap[l.account]) tbMap[l.account] = { dr: new Decimal('0'), cr: new Decimal('0') };
+          tbMap[l.account].dr = tbMap[l.account].dr.add(l.debit || '0');
+          tbMap[l.account].cr = tbMap[l.account].cr.add(l.credit || '0');
+          totDr = totDr.add(l.debit || '0');
+          totCr = totCr.add(l.credit || '0');
+        });
+      });
+      const isBalanced = totDr.scaled === totCr.scaled;
+
+      main.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h1 class="text-xl font-bold">Double-Entry Accounting & Payments</h1>
+            <p class="text-xs text-sec mt-0.5">Balanced general ledger with strict Debit = Credit validation, cash/bank books, and reversal vouchers.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="accCapBtn" type="button" class="btn-secondary px-3 py-2 rounded-lg text-xs font-semibold">+ Opening Cash / Bank</button>
+            <button id="accPayBtn" type="button" class="btn-primary px-3 py-2 rounded-lg text-xs font-semibold">+ Customer Receipt</button>
+            <button id="accExpBtn" type="button" class="btn-secondary px-3 py-2 rounded-lg text-xs font-semibold">+ Log Expense</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          ${kpiCard('Cash Balance', fmtINR(m.cashBalance), 'GL 1001 Cash in Hand', 'emerald')}
+          ${kpiCard('Bank Balance', fmtINR(m.bankBalance), 'GL 1002 Primary Bank', 'emerald')}
+          ${kpiCard('Accounts Receivable', fmtINR(m.arTotal), `${m.unpaidInvoices.length} unpaid invoice(s)`, 'warning')}
+          ${kpiCard('Accounts Payable', fmtINR(m.apTotal), `${m.unpaidPurchases.length} unpaid bill(s)`, 'warning')}
+        </div>
+
+        <div class="surface rounded-xl p-4">
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-sm font-semibold">Live Trial Balance</h2>
+            <span class="badge ${isBalanced ? 'badge-success' : 'badge-danger'}">${isBalanced ? 'Balanced: Debits = Credits' : 'IMBALANCED'}</span>
+          </div>
+          ${Object.keys(tbMap).length === 0 ? `
+            <div class="empty-state py-8 subtle-bg rounded-lg">
+              <i data-lucide="scale" class="w-7 h-7 text-mut mb-2"></i>
+              <div class="text-xs font-semibold">No ledger entries recorded yet.</div>
+              <p class="text-[11px] text-mut mt-1">Record an opening cash/bank balance, invoice, purchase bill, or expense to generate balanced Trial Balance entries.</p>
+            </div>
+          ` : `
+            <div class="overflow-x-auto">
+              <table class="erp-table">
+                <thead><tr><th>Account</th><th class="text-right">Total Debit</th><th class="text-right">Total Credit</th></tr></thead>
+                <tbody>
+                  ${Object.entries(tbMap).sort().map(([acc, v]) => `
+                    <tr><td class="text-xs font-medium">${escHtml(acc)}</td><td class="text-right tabular-nums">${fmtINR(v.dr)}</td><td class="text-right tabular-nums">${fmtINR(v.cr)}</td></tr>
+                  `).join('')}
+                  <tr class="font-bold subtle-bg">
+                    <td>Grand Total</td>
+                    <td class="text-right tabular-nums">${fmtINR(totDr)}</td>
+                    <td class="text-right tabular-nums">${fmtINR(totCr)}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          `}
+        </div>
+
+        <div class="surface rounded-xl overflow-hidden">
+          <div class="px-4 py-3 border-b border-theme font-semibold text-sm">Posted Journal Vouchers (${ERP.journals.length})</div>
+          ${ERP.journals.length === 0 ? `
+            <div class="empty-state py-8">
+              <div class="text-xs font-semibold">No journal vouchers posted yet.</div>
+            </div>
+          ` : `
+            <div class="divide-y divide-[var(--border-color)]">
+              ${ERP.journals.map(j => `
+                <div class="p-3.5 space-y-2">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <span class="font-mono text-xs font-bold">${escHtml(j.voucherNo)}</span>
+                      <span class="badge badge-emerald ml-1.5">${escHtml(j.type)}</span>
+                      <span class="text-xs text-sec ml-2">${escHtml(j.date)} — ${escHtml(j.narration)}</span>
+                    </div>
+                    ${!j.reversed && !j.reversalOf ? `<button type="button" data-rev-jv="${escHtml(j.id)}" class="btn-secondary px-2.5 py-1 rounded text-[11px]">Post Reversal</button>` : '<span class="badge badge-warning">Reversed / Contra</span>'}
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-1 text-xs pl-2 border-l-2 border-theme">
+                    ${j.lines.map(l => `
+                      <div class="flex justify-between pr-4">
+                        <span class="text-sec">${escHtml(l.account)}</span>
+                        <span class="tabular-nums font-medium">${new Decimal(l.debit).scaled > 0n ? 'Dr ' + fmtINR(l.debit) : 'Cr ' + fmtINR(l.credit)}</span>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `}
+        </div>
+      `;
+
+      document.getElementById('accCapBtn').addEventListener('click', openOpeningBalanceModal);
+      document.getElementById('accPayBtn').addEventListener('click', () => openPaymentModal());
+      document.getElementById('accExpBtn').addEventListener('click', openExpenseModal);
+
+      main.querySelectorAll('button[data-rev-jv]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const orig = ERP.journals.find(x => x.id === btn.dataset.revJv);
+          if (!orig) return;
+          const revLines = orig.lines.map(l => ({ account: l.account, debit: l.credit, credit: l.debit }));
+          postBalancedJournal({
+            type: 'reversal',
+            date: todayISO(),
+            narration: `Reversal of ${orig.voucherNo}`,
+            lines: revLines,
+            reversalOf: orig.id
+          });
+          orig.reversed = true;
+          logAudit('JOURNAL_REVERSED', 'journal_entries', `Posted balanced reversal for ${orig.voucherNo}`);
+          saveState();
+          showToast(`Reversing journal posted for ${orig.voucherNo}.`);
+          renderAll();
+        });
+      });
+    }
+
+    function openOpeningBalanceModal() {
+      openModal('Record Opening Cash / Bank Capital', `
+        <form id="capForm" class="space-y-3">
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="text-xs text-sec block mb-1">Opening Cash (₹)</label><input id="capCash" type="number" step="0.01" min="0" value="0" class="input-field text-xs" /></div>
+            <div><label class="text-xs text-sec block mb-1">Opening Bank (₹)</label><input id="capBank" type="number" step="0.01" min="0" value="0" class="input-field text-xs" /></div>
+          </div>
+          <div><label class="text-xs text-sec block mb-1">Narration</label><input id="capNotes" value="Opening Capital introduced by ${escHtml(ERP.owner.name)}" class="input-field text-xs" /></div>
+          <div class="flex justify-end pt-2"><button type="submit" class="btn-primary px-4 py-2 rounded-lg text-xs font-semibold">Post Opening Balance</button></div>
+        </form>
+      `, 'max-w-md');
+
+      document.getElementById('capForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const cash = new Decimal(document.getElementById('capCash').value || '0');
+        const bank = new Decimal(document.getElementById('capBank').value || '0');
+        const total = cash.add(bank);
+        if (total.scaled <= 0n) { showToast('Enter a positive Cash or Bank amount.', 'error'); return; }
+        const lines = [];
+        if (cash.scaled > 0n) lines.push({ account: '1001 Cash in Hand', debit: cash.toFixed(2), credit: '0.00' });
+        if (bank.scaled > 0n) lines.push({ account: '1002 Bank Account - Primary', debit: bank.toFixed(2), credit: '0.00' });
+        lines.push({ account: '3001 Owner Capital Account', debit: '0.00', credit: total.toFixed(2) });
+        postBalancedJournal({ type: 'opening', date: todayISO(), narration: document.getElementById('capNotes').value.trim(), lines });
+        logAudit('OPENING_CAPITAL', 'journal_entries', `Recorded opening capital ${fmtINR(total)}`);
+        saveState();
+        closeModal();
+        showToast(`Opening capital ${fmtINR(total)} posted.`);
+        renderAll();
+      });
+    }
+
+    function openPaymentModal(preselectInvId = null) {
+      const unpaid = ERP.invoices.filter(i =>
+        i.docType !== 'proforma' && i.docType !== 'delivery_challan' && i.docType !== 'credit_note' &&
+        new Decimal(i.grandTotal).sub(i.amountPaid || '0').scaled > 0n
+      );
+      if (!unpaid.length) {
+        showToast('No unpaid invoices available to receive payment against.', 'warning');
+        return;
+      }
+      openModal('Record Customer Payment Receipt', `
+        <form id="payForm" class="space-y-3">
+          <div>
+            <label class="text-xs text-sec block mb-1">Invoice</label>
+            <select id="pfInv" class="input-field text-xs">
+              ${unpaid.map(i => {
+                const due = new Decimal(i.grandTotal).sub(i.amountPaid || '0').toFixed(2);
+                return `<option value="${escHtml(i.id)}" ${i.id === preselectInvId ? 'selected' : ''}>${escHtml(i.number)} — Due: ${fmtINR(due)}</option>`;
+              }).join('')}
+            </select>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="text-xs text-sec block mb-1">Amount Received (₹)</label><input id="pfAmt" type="number" step="0.01" min="0.01" required class="input-field text-xs" /></div>
+            <div><label class="text-xs text-sec block mb-1">Payment Mode</label>
+              <select id="pfMode" class="input-field text-xs"><option value="upi">UPI</option><option value="neft">NEFT / RTGS / IMPS</option><option value="cash">Cash</option><option value="card">Card</option></select>
+            </div>
+          </div>
+          <div><label class="text-xs text-sec block mb-1">Bank UTR / Reference</label><input id="pfUtr" required placeholder="Bank UTR or receipt reference" class="input-field text-xs font-mono" /></div>
+          <div class="flex justify-end pt-2"><button type="submit" class="btn-primary px-4 py-2 rounded-lg text-xs font-semibold">Post Receipt</button></div>
+        </form>
+      `, 'max-w-md');
+
+      const syncAmt = () => {
+        const inv = ERP.invoices.find(i => i.id === document.getElementById('pfInv').value);
+        if (inv) document.getElementById('pfAmt').value = new Decimal(inv.grandTotal).sub(inv.amountPaid || '0').toFixed(2);
+      };
+      document.getElementById('pfInv').addEventListener('change', syncAmt);
+      syncAmt();
+
+      document.getElementById('payForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const inv = ERP.invoices.find(i => i.id === document.getElementById('pfInv').value);
+        const due = new Decimal(inv.grandTotal).sub(inv.amountPaid || '0');
+        const amt = new Decimal(document.getElementById('pfAmt').value);
+        if (amt.scaled <= 0n || amt.scaled > due.scaled) { showToast(`Payment must be between ₹0.01 and ${fmtINR(due)}.`, 'error'); return; }
+        const mode = document.getElementById('pfMode').value;
+        inv.amountPaid = new Decimal(inv.amountPaid || '0').add(amt).toFixed(2);
+        inv.status = new Decimal(inv.amountPaid).scaled === new Decimal(inv.grandTotal).scaled ? 'paid' : 'partially_paid';
+        const acc = mode === 'cash' ? '1001 Cash in Hand' : '1002 Bank Account - Primary';
+        postBalancedJournal({
+          type: 'receipt',
+          date: todayISO(),
+          narration: `${mode.toUpperCase()} Receipt (${document.getElementById('pfUtr').value.trim()}) — ${inv.number}`,
+          lines: [
+            { account: acc, debit: amt.toFixed(2), credit: '0.00' },
+            { account: '1100 Accounts Receivable', debit: '0.00', credit: amt.toFixed(2) }
+          ]
+        });
+        logAudit('PAYMENT_RECORDED', 'payments', `Recorded ${fmtINR(amt)} via ${mode.toUpperCase()} for ${inv.number}`);
+        saveState();
+        closeModal();
+        showToast(`Payment of ${fmtINR(amt)} posted to General Ledger.`);
+        renderAll();
+      });
+    }
+
+    function openExpenseModal() {
+      openModal('Log Operating Expense', `
+        <form id="expForm" class="space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div><label class="text-xs text-sec block mb-1">Category</label>
+              <select id="efCat" class="input-field text-xs">
+                <option value="electricity">Electricity</option>
+                <option value="labour">Labour & Salaries</option>
+                <option value="transportation">Transportation (GTA)</option>
+                <option value="packaging">Packaging</option>
+                <option value="rent">Rent</option>
+                <option value="maintenance">Maintenance</option>
+                <option value="marketing">Marketing</option>
+                <option value="administrative">Administrative / Other</option>
+              </select>
+            </div>
+            <div><label class="text-xs text-sec block mb-1">Paid From</label>
+              <select id="efMode" class="input-field text-xs">
+                <option value="bank">Bank Account (GL 1002)</option>
+                <option value="cash">Cash in Hand (GL 1001)</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div><label class="text-xs text-sec block mb-1">Amount (₹) *</label><input id="efAmt" type="number" step="0.01" min="0.01" required placeholder="0.00" class="input-field text-xs" /></div>
+            <div><label class="text-xs text-sec block mb-1">Date</label><input id="efDate" type="date" value="${todayISO()}" class="input-field text-xs" /></div>
+          </div>
+          <div><label class="text-xs text-sec block mb-1">Vendor / Payee *</label><input id="efVend" required placeholder="Vendor or payee name" class="input-field text-xs" /></div>
+          <div><label class="text-xs text-sec block mb-1">Notes</label><input id="efNotes" placeholder="Optional expense description" class="input-field text-xs" /></div>
+          <div class="flex justify-end pt-2"><button type="submit" class="btn-primary px-4 py-2 rounded-lg text-xs font-semibold">Post Expense Voucher</button></div>
+        </form>
+      `, 'max-w-md');
+
+      document.getElementById('expForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const amt = new Decimal(document.getElementById('efAmt').value);
+        const cat = document.getElementById('efCat').value;
+        const vend = document.getElementById('efVend').value.trim();
+        const dt = document.getElementById('efDate').value || todayISO();
+        const payAcc = document.getElementById('efMode').value === 'cash' ? '1001 Cash in Hand' : '1002 Bank Account - Primary';
+        ERP.expenses.unshift({
+          id: `exp-${Date.now()}`,
+          date: dt,
+          category: cat,
+          vendor: vend,
+          amount: amt.toFixed(2),
+          notes: document.getElementById('efNotes').value.trim()
+        });
+        postBalancedJournal({
+          type: 'expense',
+          date: dt,
+          narration: `Expense (${cat}) — ${vend}`,
+          lines: [
+            { account: `5201 Expense - ${cat}`, debit: amt.toFixed(2), credit: '0.00' },
+            { account: payAcc, debit: '0.00', credit: amt.toFixed(2) }
+          ]
+        });
+        logAudit('EXPENSE_POSTED', 'expenses', `Posted ${cat} expense ${fmtINR(amt)} to ${vend}`);
+        saveState();
+        closeModal();
+        showToast(`Expense ${fmtINR(amt)} posted to General Ledger.`);
+        renderAll();
+      });
+    }
+
+    // ---- BI & REPORTS VIEW ----
+    function renderReports(main) {
+      const m = computeMetrics();
+      main.innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h1 class="text-xl font-bold">Business Intelligence & Reports</h1>
+            <p class="text-xs text-sec mt-0.5">${escHtml(ERP.company.name)} • Prepared for <strong>${escHtml(ERP.owner.name)}</strong> (${escHtml(ERP.owner.role)})</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="expSalesCsv" type="button" class="btn-primary px-3 py-2 rounded-lg text-xs font-semibold">Export Sales CSV</button>
+            <button id="expPurchCsv" type="button" class="btn-secondary px-3 py-2 rounded-lg text-xs font-semibold">Export Purchases CSV</button>
+            <button id="expStockCsv" type="button" class="btn-secondary px-3 py-2 rounded-lg text-xs font-semibold">Export Stock CSV</button>
+            <button id="expAllJson" type="button" class="btn-secondary px-3 py-2 rounded-lg text-xs font-semibold">Export Full JSON</button>
+          </div>
+        </div>
+
+        <div class="surface rounded-xl p-4">
+          <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
+            <h3 class="text-sm font-semibold">Profit & Loss Summary (Live Calculated)</h3>
+            <span class="text-[11px] text-mut">Owner: ${escHtml(ERP.owner.name)} • FY ${escHtml(getCurrentFYCode())}</span>
+          </div>
+          <table class="erp-table">
+            <tbody>
+              <tr><td>Net Sales Revenue (Excl. GST)</td><td class="text-right tabular-nums font-semibold">${fmtINR(m.netRevenue)}</td></tr>
+              <tr><td>Less: Cost of Goods Sold (COGS)</td><td class="text-right tabular-nums text-sec">(${fmtINR(m.cogsTotal)})</td></tr>
+              <tr class="subtle-bg font-bold"><td>Gross Profit</td><td class="text-right tabular-nums">${fmtINR(m.grossProfit)}</td></tr>
+              <tr><td>Less: Operating Expenses</td><td class="text-right tabular-nums text-sec">(${fmtINR(m.totalExpenses)})</td></tr>
+              <tr class="font-bold text-sm" style="background: var(--emerald-soft);"><td>Net Profit</td><td class="text-right tabular-nums">${fmtINR(m.netProfit)}</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="surface rounded-xl p-4">
+          <h3 class="text-sm font-semibold mb-3">Expense Breakdown</h3>
+          ${ERP.expenses.length === 0 ? `
+            <div class="empty-state py-6 subtle-bg rounded-lg">
+              <div class="text-xs font-semibold">No expenses recorded yet.</div>
+            </div>
+          ` : `
+            <div class="overflow-x-auto">
+              <table class="erp-table">
+                <thead><tr><th>Date</th><th>Category</th><th>Vendor / Payee</th><th>Notes</th><th class="text-right">Amount</th></tr></thead>
+                <tbody>
+                  ${ERP.expenses.map(e => `
+                    <tr>
+                      <td class="text-xs whitespace-nowrap">${escHtml(e.date)}</td>
+                      <td><span class="badge badge-gold">${escHtml(e.category)}</span></td>
+                      <td class="text-xs font-medium">${escHtml(e.vendor)}</td>
+                      <td class="text-xs text-sec">${escHtml(e.notes || '-')}</td>
+                      <td class="text-right tabular-nums font-semibold">${fmtINR(e.amount)}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          `}
+        </div>
+      `;
+
+      document.getElementById('expSalesCsv').addEventListener('click', () => {
+        const header = 'Company,Owner,InvoiceNo,Date,Customer,Taxable,CGST,SGST,IGST,GrandTotal,Paid,Status\n';
+        const rows = ERP.invoices.map(i => {
+          const c = ERP.customers.find(x => x.id === i.customerId);
+          return [
+            csvCell(ERP.company.name), csvCell(ERP.owner.name), csvCell(i.number), csvCell(i.date),
+            csvCell((c && c.name) || i.customerName || ''), i.taxableTotal, i.cgstTotal, i.sgstTotal, i.igstTotal, i.grandTotal, i.amountPaid, i.status
+          ].join(',');
+        }).join('\n');
+        downloadFile(`KBC_Sales_Register_${todayISO()}.csv`, header + rows, 'text/csv');
+        showToast('Sales register CSV downloaded.');
+      });
+
+      document.getElementById('expPurchCsv').addEventListener('click', () => {
+        const header = 'Company,Owner,BillNo,Date,Supplier,Description,Taxable,CGST,SGST,IGST,GrandTotal,Paid\n';
+        const rows = ERP.purchaseBills.map(pb => {
+          const s = ERP.suppliers.find(x => x.id === pb.supplierId);
+          return [
+            csvCell(ERP.company.name), csvCell(ERP.owner.name), csvCell(pb.billNo), csvCell(pb.date),
+            csvCell((s && s.name) || ''), csvCell(pb.desc || ''), pb.taxable, pb.cgst, pb.sgst, pb.igst, pb.grandTotal, pb.amountPaid
+          ].join(',');
+        }).join('\n');
+        downloadFile(`KBC_Purchase_Register_${todayISO()}.csv`, header + rows, 'text/csv');
+        showToast('Purchase register CSV downloaded.');
+      });
+
+      document.getElementById('expStockCsv').addEventListener('click', () => {
+        const header = 'Company,Owner,SKU,Product,HSN,Batch,Expiry,Stock,UnitCost,Valuation\n';
+        const rows = ERP.products.map(p => [
+          csvCell(ERP.company.name), csvCell(ERP.owner.name), csvCell(p.sku), csvCell(p.name),
+          csvCell(p.hsn || ''), csvCell(p.batch || ''), csvCell(p.expiry || ''),
+          p.stock, p.mfgCost, new Decimal(p.stock || 0).mul(p.mfgCost || '0').toFixed(2)
+        ].join(',')).join('\n');
+        downloadFile(`KBC_Stock_Valuation_${todayISO()}.csv`, header + rows, 'text/csv');
+        showToast('Stock valuation CSV downloaded.');
+      });
+
+      document.getElementById('expAllJson').addEventListener('click', exportFullBackup);
+    }
+
+    // ---- OWNER SETTINGS, SECURITY, BACKUP & AUDIT LOG VIEW ----
+    function exportFullBackup() {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        application: 'Kerala Balaji Corporation — Enterprise Business OS',
+        owner: ERP.owner,
+        data: ERP
+      };
+      downloadFile(`KBC_Backup_${todayISO()}.json`, JSON.stringify(payload, null, 2), 'application/json');
+      logAudit('DATA_BACKUP_EXPORTED', 'system', `Exported full JSON backup by ${ERP.owner.name}`);
+      saveState();
+      showToast('Full JSON backup downloaded.');
+    }
+
+    function renderAdmin(main) {
+      main.innerHTML = `
+        <div>
+          <h1 class="text-xl font-bold">Owner Settings, Data Backup & Activity Log</h1>
+          <p class="text-xs text-sec mt-0.5">Official owner configuration, honest local security status, JSON backup/restore, and local activity log.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <!-- Official Owner Identity -->
+          <div class="surface rounded-xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-semibold">Official Application Owner</h3>
+              <span class="badge badge-gold">Primary Owner</span>
+            </div>
+            <div class="subtle-bg p-3.5 rounded-lg flex items-center gap-3">
+              <div class="w-11 h-11 rounded-full flex items-center justify-center font-bold text-sm shrink-0" style="background: var(--emerald); color: var(--gold); border: 1px solid var(--gold);">
+                ${escHtml(getInitials(ERP.owner.name))}
+              </div>
+              <div class="min-w-0">
+                <div class="text-sm font-bold truncate">${escHtml(ERP.owner.name)}</div>
+                <div class="text-xs text-sec">${escHtml(ERP.owner.role)} • ${escHtml(ERP.company.name)}</div>
+              </div>
+            </div>
+            <div class="text-xs text-sec space-y-1.5 pt-1">
+              <div class="font-semibold text-[11px] uppercase tracking-wider text-mut">Security & Storage Architecture</div>
+              <p><strong>Persistence:</strong> ${storageAvailable ? 'Browser localStorage active (your entered records survive page refreshes on this device).' : 'Browser localStorage unavailable in this preview context (in-memory session only — use JSON Backup to save).'}</p>
+              <p><strong>Authentication & RBAC:</strong> This standalone HTML edition runs as a single-owner workspace with zero fictional staff accounts and no fake frontend role-switching. Multi-user login, enforced RBAC, and tamper-proof audit trails require a connected backend (e.g., Supabase Auth + PostgreSQL RLS or Firebase Auth + Firestore Security Rules).</p>
+              <p><strong>Secrets Safety:</strong> Zero API secrets, GST credentials, or database service-role keys are embedded in frontend JavaScript.</p>
+            </div>
+          </div>
+
+          <!-- Owner Data Management (Backup / Restore / Deliberate Reset) -->
+          <div class="surface rounded-xl p-4 space-y-3">
+            <h3 class="text-sm font-semibold">Owner Data Backup, Restore & Reset</h3>
+            <p class="text-xs text-sec">Export your complete business ledger as a JSON backup at any time, restore from a previous backup, or perform a deliberate factory reset.</p>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <button id="backupJsonBtn" type="button" class="btn-primary px-3.5 py-2 rounded-lg text-xs font-semibold flex items-center gap-1.5">
+                <i data-lucide="download" class="w-4 h-4"></i> Download Full Backup (JSON)
+              </button>
+              <label class="btn-secondary px-3.5 py-2 rounded-lg text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
+                <i data-lucide="upload" class="w-4 h-4"></i> Restore From Backup
+                <input id="restoreJsonInput" type="file" accept=".json,application/json" class="hidden" />
+              </label>
+            </div>
+            <div class="pt-3 mt-2 border-t border-theme flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div class="text-xs font-semibold" style="color: var(--danger);">Deliberate Factory Reset</div>
+                <div class="text-[11px] text-sec">Clears all saved business records back to zero. Requires confirmation.</div>
+              </div>
+              <button id="openResetModalBtn" type="button" class="btn-danger px-3 py-2 rounded-lg text-xs font-semibold">Reset All Data</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Local Activity & Audit Log -->
+        <div class="surface rounded-xl overflow-hidden">
+          <div class="px-4 py-3 border-b border-theme flex flex-wrap items-center justify-between gap-2">
+            <span class="font-semibold text-sm">Local Activity Log (${ERP.auditLogs.length} Events)</span>
+            <span class="text-[11px] text-mut">Stored locally in browser; backend database required for tamper-proof immutability</span>
+          </div>
+          ${ERP.auditLogs.length === 0 ? `
+            <div class="empty-state py-8">
+              <i data-lucide="clipboard-list" class="w-7 h-7 text-mut mb-2"></i>
+              <div class="text-xs font-semibold">No activity events recorded yet.</div>
+              <p class="text-[11px] text-mut mt-1">Actions performed by ${escHtml(ERP.owner.name)} will be logged here automatically.</p>
+            </div>
+          ` : `
+            <div class="overflow-x-auto">
+              <table class="erp-table">
+                <thead><tr><th>Timestamp (UTC)</th><th>Actor & Role</th><th>Action</th><th>Entity</th><th>Details</th></tr></thead>
+                <tbody>
+                  ${ERP.auditLogs.map(a => `
+                    <tr>
+                      <td class="font-mono text-[11px] whitespace-nowrap">${escHtml(a.ts)}</td>
+                      <td class="text-xs font-medium">${escHtml(a.actor)} <span class="badge badge-gold ml-1">${escHtml(a.role)}</span></td>
+                      <td class="font-mono text-[11px]">${escHtml(a.action)}</td>
+                      <td class="font-mono text-[11px] text-sec">${escHtml(a.entity)}</td>
+                      <td class="text-xs">${escHtml(a.summary)}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          `}
+        </div>
+      `;
+
+      document.getElementById('backupJsonBtn').addEventListener('click', exportFullBackup);
+
+      document.getElementById('restoreJsonInput').addEventListener('change', e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            const incoming = parsed.data && typeof parsed.data === 'object' ? parsed.data : parsed;
+            if (!Array.isArray(incoming.invoices) || !Array.isArray(incoming.products)) {
+              throw new Error('Selected JSON file is not a valid Kerala Balaji Corporation ERP backup.');
+            }
+            const fresh = createFreshState();
+            Object.assign(ERP, {
+              ...fresh,
+              ...incoming,
+              owner: { ...fresh.owner, ...(incoming.owner || {}) },
+              company: { ...fresh.company, ...(incoming.company || {}) }
+            });
+            logAudit('DATA_RESTORED', 'system', `Restored backup (${file.name}) by ${ERP.owner.name}`);
+            saveState();
+            showToast('Backup restored successfully.');
+            renderAll();
+          } catch (err) {
+            showToast(err.message || 'Failed to parse backup file.', 'error');
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      document.getElementById('openResetModalBtn').addEventListener('click', () => {
+        openModal('Confirm Deliberate Factory Reset', `
+          <div class="space-y-4 text-xs">
+            <div class="p-3 rounded-lg border-l-4 border-l-[#B42318]" style="background: var(--danger-soft);">
+              <strong style="color: var(--danger);">Warning:</strong> This will permanently erase all saved products, customers, suppliers, invoices, purchases, batches, expenses, journals, branches, and GSTIN settings on this browser. Download a JSON backup first if you want to keep a copy.
+            </div>
+            <button id="resetBackupFirstBtn" type="button" class="btn-secondary w-full py-2 rounded-lg text-xs font-semibold">1. Download Backup Before Resetting</button>
+            <div>
+              <label class="text-xs font-medium text-sec block mb-1">2. Type <span class="font-mono font-bold">RESET KBC DATA</span> to confirm:</label>
+              <input id="resetConfirmInput" type="text" placeholder="RESET KBC DATA" class="input-field text-xs font-mono" />
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+              <button id="cancelResetBtn" type="button" class="btn-secondary px-4 py-2 rounded-lg text-xs">Cancel</button>
+              <button id="confirmResetBtn" type="button" class="btn-danger px-4 py-2 rounded-lg text-xs font-semibold">Erase & Reset to Zero</button>
+            </div>
+          </div>
+        `, 'max-w-md');
+
+        document.getElementById('resetBackupFirstBtn').addEventListener('click', exportFullBackup);
+        document.getElementById('cancelResetBtn').addEventListener('click', closeModal);
+        document.getElementById('confirmResetBtn').addEventListener('click', () => {
+          if (document.getElementById('resetConfirmInput').value.trim() !== 'RESET KBC DATA') {
+            showToast('Please type RESET KBC DATA exactly to confirm.', 'error');
+            return;
+          }
+          const fresh = createFreshState();
+          Object.keys(ERP).forEach(k => delete ERP[k]);
+          Object.assign(ERP, fresh);
+          try { localStorage.removeItem(STORAGE_KEY); } catch (err) {}
+          saveState();
+          closeModal();
+          showToast('All business records cleared. Fresh setup ready for Sanatan Sahoo.');
+          renderAll();
+        });
+      });
+    }
+
+    // =========================================================================
+    // 7. MASTER RENDER & EVENT WIRING
+    // =========================================================================
+    function renderAll() {
+      destroyCharts();
+      renderSidebar();
+      renderBranches();
+      renderNotifications();
+      const main = document.getElementById('mainView');
+      const map = {
+        dashboard: renderDashboard,
+        billing: renderBilling,
+        gst: renderGst,
+        inventory: renderInventory,
+        manufacturing: renderManufacturing,
+        parties: renderParties,
+        accounting: renderAccounting,
+        reports: renderReports,
+        admin: renderAdmin
+      };
+      (map[ERP.activeView] || renderDashboard)(main);
+      lucide.createIcons();
+    }
+
+    function openMobileSidebar() {
+      document.getElementById('sidebar').classList.remove('-translate-x-full');
+      document.getElementById('mobileOverlay').classList.remove('hidden');
+    }
+    function closeMobileSidebar() {
+      document.getElementById('sidebar').classList.add('-translate-x-full');
+      document.getElementById('mobileOverlay').classList.add('hidden');
+    }
+
+    // Theme Init
+    (function initTheme() {
+      try {
+        const isDark = localStorage.getItem('kbc_theme') === 'dark';
+        if (isDark) {
+          document.documentElement.classList.add('dark');
+          document.getElementById('themeIcon').setAttribute('data-lucide', 'sun');
+        }
+      } catch (e) {}
+    })();
+
+    document.getElementById('themeToggleBtn').addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('kbc_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+      document.getElementById('themeIcon').setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+      lucide.createIcons();
+    });
+
+    document.getElementById('collapseSidebarBtn').addEventListener('click', () => {
+      ERP.sidebarCollapsed = !ERP.sidebarCollapsed;
+      document.getElementById('sidebar').classList.toggle('sidebar-collapsed', ERP.sidebarCollapsed);
+    });
+    document.getElementById('openMobileSidebarBtn').addEventListener('click', openMobileSidebar);
+    document.getElementById('closeMobileSidebarBtn').addEventListener('click', closeMobileSidebar);
+    document.getElementById('mobileOverlay').addEventListener('click', closeMobileSidebar);
+
+    document.getElementById('branchSelector').addEventListener('change', e => {
+      ERP.activeBranchId = e.target.value;
+      saveState();
+      showToast('Switched active branch context.');
+      renderAll();
+    });
+
+    // Quick Action Menu
+    const qaBtn = document.getElementById('quickActionBtn');
+    const qaMenu = document.getElementById('quickActionMenu');
+    qaBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      qaMenu.classList.toggle('hidden');
+      document.getElementById('notifPanel').classList.add('hidden');
+    });
+    qaMenu.querySelectorAll('button[data-quick]').forEach(b => {
+      b.addEventListener('click', () => {
+        qaMenu.classList.add('hidden');
+        const act = b.dataset.quick;
+        if (act === 'new-invoice') openNewInvoiceModal();
+        if (act === 'new-purchase') openPurchaseModal();
+        if (act === 'new-payment') openPaymentModal();
+        if (act === 'new-batch') openNewBatchModal();
+        if (act === 'new-expense') openExpenseModal();
+      });
+    });
+
+    // Notifications Panel
+    const notifBtn = document.getElementById('notifBtn');
+    const notifPanel = document.getElementById('notifPanel');
+    notifBtn.addEventListener('click', e => {
+      e.stopPropagation();
+      notifPanel.classList.toggle('hidden');
+      qaMenu.classList.add('hidden');
+    });
+
+    document.addEventListener('click', () => {
+      qaMenu.classList.add('hidden');
+      notifPanel.classList.add('hidden');
+      document.getElementById('globalSearchResults').classList.add('hidden');
+    });
+
+    // Global Search + Ctrl+K
+    const searchInput = document.getElementById('globalSearchInput');
+    searchInput.addEventListener('input', e => runGlobalSearch(e.target.value));
+    searchInput.addEventListener('click', e => e.stopPropagation());
+    document.addEventListener('keydown', e => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        searchInput.focus();
+      }
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
